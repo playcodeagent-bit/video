@@ -3,3196 +3,735 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro Media Player | 8K, Dolby Atmos, AI Enhancement, Live Streaming</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Ultimate Pro Media Player | Real DSP & Video Engine</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
     <style>
+        /* Google Material Design 3 - Dark Theme Palette */
         :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #818cf8;
-            --secondary: #10b981;
-            --accent: #f59e0b;
-            --danger: #ef4444;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --dark: #0f172a;
-            --dark-light: #1e293b;
-            --darker: #0a0f1c;
-            --light: #f8fafc;
-            --gray: #94a3b8;
-            --gray-light: #e2e8f0;
-            --glass: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --gradient-primary: linear-gradient(135deg, #6366f1, #8b5cf6);
-            --gradient-secondary: linear-gradient(135deg, #10b981, #06b6d4);
-            --gradient-accent: linear-gradient(135deg, #f59e0b, #ec4899);
-            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-            --shadow-xl: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
-            --radius-lg: 16px;
-            --radius-xl: 24px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--darker);
-            color: var(--light);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-        
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 4px;
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 4px;
-        }
-        
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-dark);
-        }
-        
-        /* Particles Background */
-        #particles-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-        
-        /* Container */
-        .container {
-            max-width: 1600px;
-            margin: 0 auto;
-            padding: 24px;
-            position: relative;
-            z-index: 1;
-        }
-        
-        /* Header - Glass Morphism */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 28px;
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-xl);
-            margin-bottom: 28px;
-            box-shadow: var(--shadow-lg);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
-            transition: left 1s ease;
-        }
-        
-        .header:hover::before {
-            left: 100%;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        
-        .logo-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--gradient-primary);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 22px;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
-        }
-        
-        .logo-text {
-            font-size: 26px;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--light), var(--primary-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
-        }
-        
-        .logo-subtitle {
-            font-size: 12px;
-            color: var(--gray);
-            font-weight: 500;
-            margin-top: -4px;
-        }
-        
-        .user-actions {
-            display: flex;
-            gap: 12px;
-        }
-        
-        .btn {
-            padding: 12px 24px;
-            border-radius: 50px;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 5px;
-            height: 5px;
-            background: rgba(255, 255, 255, 0.5);
-            opacity: 0;
-            border-radius: 100%;
-            transform: scale(1, 1) translate(-50%);
-            transform-origin: 50% 50%;
-        }
-        
-        .btn:focus:not(:active)::after {
-            animation: ripple 1s ease-out;
-        }
-        
-        @keyframes ripple {
-            0% {
-                transform: scale(0, 0);
-                opacity: 0.5;
-            }
-            100% {
-                transform: scale(20, 20);
-                opacity: 0;
-            }
-        }
-        
-        .btn-primary {
-            background: var(--gradient-primary);
-            color: white;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-        }
-        
-        .btn-secondary {
-            background: var(--glass);
-            color: var(--light);
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(10px);
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        .btn-primary:hover {
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
-        }
-        
-        /* Main Layout */
-        .main-content {
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 28px;
-            margin-bottom: 28px;
-        }
-        
-        /* Player Card - Glass Morphism */
-        .player-card {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            box-shadow: var(--shadow-xl);
-            grid-column: 2;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .player-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--gradient-primary);
-            z-index: 2;
-        }
-        
-        /* Media Display with Advanced Features */
-        .media-display-container {
-            position: relative;
-            width: 100%;
-            height: 550px;
-            background: linear-gradient(135deg, #0a0f1c, #1a1f2e);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        #media-display {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            transition: transform 0.3s ease;
-        }
-        
-        #image-display {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            transition: transform 0.3s ease;
-        }
-        
-        .media-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, rgba(10, 15, 28, 0.7) 0%, transparent 30%, transparent 70%, rgba(10, 15, 28, 0.9) 100%);
-            pointer-events: none;
-            z-index: 1;
-        }
-        
-        .fullscreen-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            width: 44px;
-            height: 44px;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            border: 1px solid var(--glass-border);
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            transition: var(--transition);
-        }
-        
-        .fullscreen-btn:hover {
-            background: rgba(99, 102, 241, 0.8);
-            transform: scale(1.1);
-        }
-        
-        /* Visualization Container */
-        .visualization-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-        
-        #canvas-3d {
-            width: 100%;
-            height: 100%;
-        }
-        
-        /* Advanced Visualization Selector */
-        .visualization-selector {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            padding: 12px;
-            display: flex;
-            gap: 8px;
-            z-index: 10;
-            flex-wrap: wrap;
-            max-width: 400px;
-        }
-        
-        .viz-btn {
-            padding: 8px 16px;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            border-radius: 8px;
-            color: white;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 500;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        
-        .viz-btn:hover {
-            background: rgba(99, 102, 241, 0.3);
-        }
-        
-        .viz-btn.active {
-            background: var(--gradient-primary);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
-        }
-        
-        /* AI Enhancement Indicator */
-        .ai-indicator {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            padding: 8px 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            z-index: 10;
-            font-size: 12px;
-            color: var(--accent);
-            font-weight: 500;
-        }
-        
-        .ai-indicator i {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { opacity: 0.6; }
-            50% { opacity: 1; }
-            100% { opacity: 0.6; }
-        }
-        
-        /* Player Controls - Advanced */
-        .player-controls {
-            padding: 28px;
-            background: rgba(15, 23, 42, 0.8);
-        }
-        
-        .control-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-        
-        .now-playing {
-            flex: 1;
-        }
-        
-        .track-title {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .track-info {
-            color: var(--gray);
-            font-size: 14px;
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-        
-        .quality-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--gradient-primary);
-            color: white;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-        
-        .ai-badge {
-            background: var(--gradient-accent);
-        }
-        
-        .bitrate-selector {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            padding: 10px 18px;
-            border-radius: 50px;
-        }
-        
-        .bitrate-btn {
-            padding: 6px 14px;
-            background: transparent;
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            color: var(--gray);
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-        
-        .bitrate-btn:hover {
-            background: rgba(99, 102, 241, 0.2);
-            color: white;
-        }
-        
-        .bitrate-btn.active {
-            background: var(--gradient-primary);
-            border-color: transparent;
-            color: white;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-        }
-        
-        /* Enhanced Progress Bar */
-        .progress-container {
-            margin: 24px 0;
-        }
-        
-        .progress-bar {
-            height: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
-            cursor: pointer;
-            margin-bottom: 8px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .progress {
-            height: 100%;
-            background: var(--gradient-primary);
-            border-radius: 3px;
-            width: 0%;
-            transition: width 0.1s;
-            position: relative;
-            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
-        }
-        
-        .progress::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            top: 0;
-            height: 100%;
-            width: 2px;
-            background: white;
-            box-shadow: 0 0 10px white;
-        }
-        
-        .progress-time {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            color: var(--gray);
-            font-weight: 500;
-        }
-        
-        /* Advanced Control Buttons */
-        .control-buttons {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 24px;
-            margin: 28px 0;
-        }
-        
-        .control-btn {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-            position: relative;
-        }
-        
-        .control-btn:hover {
-            background: rgba(99, 102, 241, 0.3);
-            transform: scale(1.1);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        .control-btn.active {
-            background: var(--gradient-primary);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
-        }
-        
-        .play-btn {
-            width: 72px;
-            height: 72px;
-            background: var(--gradient-primary);
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
-        }
-        
-        .play-btn:hover {
-            background: var(--gradient-primary);
-            transform: scale(1.1);
-            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.5);
-        }
-        
-        /* Advanced Audio Controls */
-        .audio-controls {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            margin-top: 24px;
-            padding-top: 24px;
-            border-top: 1px solid var(--glass-border);
-        }
-        
-        .volume-container {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        
-        .volume-slider {
-            flex: 1;
-            height: 6px;
-            -webkit-appearance: none;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
-            outline: none;
-            cursor: pointer;
-        }
-        
-        .volume-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: var(--primary);
-            cursor: pointer;
-            box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
-            border: 2px solid white;
-        }
-        
-        /* Advanced Sidebar */
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        
-        .sidebar-card {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-lg);
-            padding: 20px;
-            box-shadow: var(--shadow-lg);
-            transition: var(--transition);
-        }
-        
-        .sidebar-card:hover {
-            border-color: rgba(99, 102, 241, 0.3);
-            transform: translateY(-2px);
-        }
-        
-        .card-title {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--light);
-        }
-        
-        .card-title i {
-            color: var(--primary);
-        }
-        
-        /* Advanced Enhancement Options */
-        .enhancement-options {
-            display: grid;
-            gap: 12px;
-        }
-        
-        .enhancement-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 18px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            color: white;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-        
-        .enhancement-btn:hover {
-            background: rgba(99, 102, 241, 0.2);
-            border-color: var(--primary);
-            transform: translateX(4px);
-        }
-        
-        .enhancement-btn.active {
-            background: rgba(99, 102, 241, 0.3);
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
-        }
-        
-        .enhancement-info {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--gray);
-            font-size: 12px;
-            font-weight: 500;
-        }
-        
-        /* Device Optimization */
-        .device-options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        
-        .device-btn {
-            padding: 14px 18px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            transition: var(--transition);
-        }
-        
-        .device-btn:hover {
-            background: rgba(99, 102, 241, 0.2);
-            border-color: var(--primary);
-            transform: translateX(4px);
-        }
-        
-        .device-btn.active {
-            background: rgba(99, 102, 241, 0.3);
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
-        }
-        
-        .device-icon {
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            background: rgba(99, 102, 241, 0.1);
-            border-radius: 8px;
-        }
-        
-        /* Advanced File List */
-        .file-list {
-            max-height: 400px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-        
-        .file-item {
-            display: flex;
-            align-items: center;
-            padding: 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            transition: var(--transition);
-            border: 1px solid transparent;
-        }
-        
-        .file-item:hover {
-            background: rgba(99, 102, 241, 0.15);
-            border-color: rgba(99, 102, 241, 0.3);
-            transform: translateX(4px);
-        }
-        
-        .file-item.active {
-            background: rgba(99, 102, 241, 0.25);
-            border-color: var(--primary);
-            border-left: 4px solid var(--primary);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
-        }
-        
-        .file-icon {
-            width: 44px;
-            height: 44px;
-            background: rgba(99, 102, 241, 0.15);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            margin-right: 14px;
-        }
-        
-        .file-info {
-            flex: 1;
-            overflow: hidden;
-        }
-        
-        .file-name {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
-        .file-details {
-            font-size: 12px;
-            color: var(--gray);
-            display: flex;
-            gap: 12px;
-        }
-        
-        /* Advanced Upload Area */
-        .upload-area {
-            border: 2px dashed rgba(99, 102, 241, 0.3);
-            border-radius: 12px;
-            padding: 48px 24px;
-            text-align: center;
-            cursor: pointer;
-            transition: var(--transition);
-            background: rgba(99, 102, 241, 0.05);
-            margin-bottom: 16px;
-        }
-        
-        .upload-area:hover {
-            border-color: var(--primary);
-            background: rgba(99, 102, 241, 0.1);
-            transform: translateY(-2px);
-        }
-        
-        .upload-area i {
-            font-size: 52px;
-            color: var(--primary);
-            margin-bottom: 18px;
-        }
-        
-        /* Advanced Stats */
-        .stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-top: 18px;
-        }
-        
-        .stat-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 14px;
-            border-radius: 12px;
-            text-align: center;
-            border: 1px solid transparent;
-            transition: var(--transition);
-        }
-        
-        .stat-item:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-        
-        .stat-value {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .stat-label {
-            font-size: 12px;
-            color: var(--gray);
-            font-weight: 500;
-        }
-        
-        /* Live Streaming Panel (New Feature) */
-        .streaming-panel {
-            margin-top: 20px;
-            padding: 16px;
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 12px;
-        }
-        
-        .streaming-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        
-        .live-badge {
-            background: var(--danger);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 700;
-            animation: blink 2s infinite;
-        }
-        
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-        
-        .stream-input {
-            width: 100%;
-            padding: 10px 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--glass-border);
-            border-radius: 8px;
-            color: white;
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-        
-        .stream-input:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-        
-        /* Equalizer Panel (New Feature) */
-        .equalizer-panel {
-            display: none;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            padding: 20px;
-            position: absolute;
-            bottom: 120px;
-            right: 28px;
-            width: 300px;
-            z-index: 100;
-            box-shadow: var(--shadow-xl);
-        }
-        
-        .equalizer-sliders {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            height: 120px;
-            margin-top: 10px;
-        }
-        
-        .eq-slider-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .eq-slider {
-            writing-mode: bt-lr;
-            -webkit-appearance: slider-vertical;
-            width: 8px;
-            height: 80px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-        }
-        
-        .eq-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--primary);
-            cursor: pointer;
-        }
-        
-        .eq-freq {
-            font-size: 10px;
-            color: var(--gray);
-        }
-        
-        /* Picture-in-Picture Button */
-        .pip-btn {
-            position: absolute;
-            top: 20px;
-            right: 74px;
-            width: 44px;
-            height: 44px;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            border: 1px solid var(--glass-border);
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            transition: var(--transition);
-        }
-        
-        .pip-btn:hover {
-            background: rgba(99, 102, 241, 0.8);
-            transform: scale(1.1);
-        }
-        
-        /* Fullscreen Styles */
-        body:fullscreen .player-card {
-            max-width: 100%;
-            margin: 0;
-            border-radius: 0;
-            border: none;
-        }
-        
-        body:fullscreen .media-display-container {
-            height: calc(100vh - 180px);
-        }
-        
-        /* Hidden */
-        .hidden {
-            display: none !important;
-        }
-        
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .main-content {
-                grid-template-columns: 280px 1fr;
-                gap: 20px;
-            }
-        }
-        
-        @media (max-width: 1024px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
+            --md-sys-color-background: #141218;
+            --md-sys-color-on-background: #E6E0E9;
+            --md-sys-color-surface: #1D1B20;
+            --md-sys-color-surface-container: #211F26;
+            --md-sys-color-surface-container-high: #2B2930;
+            --md-sys-color-surface-variant: #49454F;
+            --md-sys-color-on-surface: #E6E0E9;
+            --md-sys-color-on-surface-variant: #CAC4D0;
+            --md-sys-color-primary: #D0BCFF;
+            --md-sys-color-on-primary: #381E72;
+            --md-sys-color-primary-container: #4F378B;
+            --md-sys-color-on-primary-container: #EADDFF;
+            --md-sys-color-secondary: #CCC2DC;
             
-            .player-card {
-                grid-column: 1;
-            }
+            --apple-red: #FA243C;
+            --alac-gold: #FFD700;
+            --cinema-blue: #00A1DF;
+            --cam-green: #00E676;
             
-            .media-display-container {
-                height: 450px;
-            }
+            --border-radius-sm: 8px;
+            --border-radius-md: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-full: 9999px;
+            --transition-standard: 0.2s cubic-bezier(0.2, 0, 0, 1);
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Google Sans', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+        body { background-color: var(--md-sys-color-background); color: var(--md-sys-color-on-background); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+        .material-symbols-rounded { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; vertical-align: middle; }
+        .container { max-width: 1600px; margin: 0 auto; padding: 24px; width: 100%; display: flex; flex-direction: column; gap: 24px; flex: 1; }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background-color: var(--md-sys-color-surface-container); border-radius: var(--border-radius-full); }
+        .logo-area { display: flex; align-items: center; gap: 16px; }
+        .logo-icon { width: 48px; height: 48px; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-radius: var(--border-radius-full); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+        .logo-text h1 { font-size: 22px; font-weight: 500; }
+        .logo-text p { font-size: 14px; color: var(--md-sys-color-on-surface-variant); }
+
+        .m3-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: var(--border-radius-full); border: none; font-weight: 500; cursor: pointer; transition: all var(--transition-standard); }
+        .btn-tonal { background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-surface); }
+        .btn-tonal:hover { background-color: #5d566e; }
+
+        .main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 24px; flex: 1; }
         
-        @media (max-width: 768px) {
-            .container {
-                padding: 16px;
-            }
-            
-            .header {
-                flex-direction: column;
-                gap: 16px;
-                text-align: center;
-                padding: 20px;
-            }
-            
-            .control-top {
-                flex-direction: column;
-                gap: 20px;
-                align-items: flex-start;
-            }
-            
-            .media-display-container {
-                height: 350px;
-            }
-            
-            .control-buttons {
-                gap: 16px;
-            }
-            
-            .audio-controls {
-                flex-direction: column;
-                gap: 16px;
-            }
-            
-            .visualization-selector {
-                max-width: 300px;
-                bottom: 10px;
-                left: 10px;
-            }
-        }
+        .sidebar-scroll { display: flex; flex-direction: column; gap: 24px; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 8px; }
+        .sidebar-scroll::-webkit-scrollbar { width: 6px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: var(--md-sys-color-surface-variant); border-radius: var(--border-radius-full); }
+
+        .m3-card { background-color: var(--md-sys-color-surface-container); border-radius: var(--border-radius-lg); padding: 24px; display: flex; flex-direction: column; gap: 16px; flex-shrink: 0; }
+        .card-header { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 500; color: var(--md-sys-color-primary); }
+
+        .upload-zone { border: 2px dashed var(--md-sys-color-outline); border-radius: var(--border-radius-md); padding: 24px 16px; text-align: center; cursor: pointer; transition: all var(--transition-standard); background: rgba(255,255,255,0.02); }
+        .upload-zone:hover { border-color: var(--md-sys-color-primary); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+        .upload-zone .material-symbols-rounded { font-size: 32px; margin-bottom: 8px; }
+
+        .file-list { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+        .file-list::-webkit-scrollbar { width: 4px; }
+        .file-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: var(--border-radius-md); background: var(--md-sys-color-surface-container-high); cursor: pointer; transition: background var(--transition-standard); }
+        .file-item:hover { background: var(--md-sys-color-surface-variant); }
+        .file-item.active { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+        .file-icon { width: 36px; height: 36px; border-radius: var(--border-radius-sm); background: rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; }
+        .file-details { display: flex; flex-direction: column; overflow: hidden; flex: 1; }
+        .file-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .file-meta { font-size: 11px; color: var(--md-sys-color-on-surface-variant); margin-top: 2px; }
+
+        .option-list { display: flex; flex-direction: column; gap: 8px; }
+        .option-btn { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--border-radius-md); background: transparent; border: 1px solid var(--md-sys-color-outline); color: var(--md-sys-color-on-surface); cursor: pointer; transition: all var(--transition-standard); text-align: left; }
+        .option-btn:hover { background: var(--md-sys-color-surface-container-high); }
+        .option-btn.active { background: var(--md-sys-color-primary-container); border-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
         
-        @media (max-width: 480px) {
-            .media-display-container {
-                height: 280px;
-            }
-            
-            .player-controls {
-                padding: 20px;
-            }
-            
-            .control-btn {
-                width: 44px;
-                height: 44px;
-            }
-            
-            .play-btn {
-                width: 60px;
-                height: 60px;
-            }
-            
-            .btn {
-                padding: 10px 16px;
-                font-size: 13px;
-            }
-        }
+        .option-btn.apple-active { background: rgba(250, 36, 60, 0.15); border-color: var(--apple-red); color: #fff; }
+        .option-btn.alac-active { background: rgba(255, 215, 0, 0.15); border-color: var(--alac-gold); color: #fff; }
+        .option-btn.cinema-active { background: rgba(0, 161, 223, 0.15); border-color: var(--cinema-blue); color: #fff; }
+        .option-btn.cam-active { background: rgba(0, 230, 118, 0.15); border-color: var(--cam-green); color: #fff; }
+        
+        .option-left { display: flex; align-items: center; gap: 12px; font-size: 14px;}
+
+        .badge { font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: var(--border-radius-full); text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-apple { background: var(--apple-red); color: white; }
+        .badge-alac { background: var(--alac-gold); color: #000; }
+        .badge-pro { background: var(--cinema-blue); color: white; }
+        .badge-cam { background: var(--cam-green); color: #000; }
+
+        .quality-selector { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+        .q-btn { padding: 6px 14px; border-radius: var(--border-radius-full); border: 1px solid var(--md-sys-color-outline); background: transparent; color: var(--md-sys-color-on-surface); cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.2s; }
+        .q-btn:hover { background: var(--md-sys-color-surface-variant); }
+        .q-btn.active { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-color: var(--md-sys-color-primary); }
+        .q-btn.active-4k { background: #FFD700; color: #000; border-color: #FFD700; box-shadow: 0 0 10px rgba(255,215,0,0.4); }
+
+        .player-area { display: flex; flex-direction: column; gap: 24px; }
+        .display-container { position: relative; background: #000; border-radius: var(--border-radius-lg); overflow: hidden; flex: 1; min-height: 500px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.6); }
+        
+        #media-video { width: 100%; height: 100%; object-fit: contain; position: absolute; z-index: 5; transition: filter 0.5s ease; }
+        #media-image { width: 100%; height: 100%; object-fit: contain; position: absolute; z-index: 5; }
+        #visualizer-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .hidden { display: none !important; }
+
+        .viz-controls { position: absolute; bottom: 24px; left: 24px; z-index: 10; display: flex; gap: 8px; background: rgba(0,0,0,0.6); padding: 8px; border-radius: var(--border-radius-full); backdrop-filter: blur(10px); }
+        .viz-tab { padding: 6px 16px; border-radius: var(--border-radius-full); border: none; background: transparent; color: rgba(255,255,255,0.7); font-size: 12px; cursor: pointer; transition: all var(--transition-standard); }
+        .viz-tab.active { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+
+        .control-bar { background: var(--md-sys-color-surface-container); border-radius: var(--border-radius-lg); padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+        .track-info-row { display: flex; justify-content: space-between; align-items: center; }
+        .track-titles h2 { font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+        .track-titles p { color: var(--md-sys-color-on-surface-variant); font-size: 14px; }
+        
+        .progress-wrapper { display: flex; flex-direction: column; gap: 8px; }
+        .progress-track { width: 100%; height: 8px; background: var(--md-sys-color-surface-container-high); border-radius: var(--border-radius-full); cursor: pointer; position: relative; overflow: hidden; }
+        .progress-fill { position: absolute; top: 0; left: 0; height: 100%; background: var(--md-sys-color-primary); width: 0%; border-radius: var(--border-radius-full); pointer-events: none; }
+        .time-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+
+        .playback-controls { display: flex; justify-content: space-between; align-items: center; }
+        .center-controls { display: flex; align-items: center; gap: 24px; }
+        .icon-btn { background: transparent; border: none; color: var(--md-sys-color-on-surface); cursor: pointer; width: 48px; height: 48px; border-radius: var(--border-radius-full); display: flex; align-items: center; justify-content: center; transition: background var(--transition-standard); }
+        .icon-btn:hover { background: var(--md-sys-color-surface-variant); }
+        .icon-btn.active { color: var(--md-sys-color-primary); background: var(--md-sys-color-surface-container-high); } /* Active state for shuffle/repeat */
+
+        .play-pause-btn { width: 64px; height: 64px; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-radius: var(--border-radius-full); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform var(--transition-standard), background var(--transition-standard); }
+        .play-pause-btn .material-symbols-rounded { font-size: 32px; }
+        .play-pause-btn:hover { transform: scale(1.05); background: #6246AA; color: #fff;}
+        .play-pause-btn:active { transform: scale(0.95); }
+
+        .side-controls { display: flex; flex-direction: column; gap: 12px; width: 30%; }
+        .slider-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+        .slider-label { font-size: 12px; font-weight: 700; color: var(--md-sys-color-on-surface-variant); min-width: 14px; text-align: center; }
+        input[type="range"] { -webkit-appearance: none; width: 100%; height: 6px; background: var(--md-sys-color-surface-variant); border-radius: var(--border-radius-full); outline: none; cursor: pointer; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--md-sys-color-primary); box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        #pan-slider::-webkit-slider-thumb { background: var(--md-sys-color-secondary); }
     </style>
 </head>
 <body>
-    <!-- Particles Background -->
-    <canvas id="particles-bg"></canvas>
-    
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo">
-                <div class="logo-icon">
-                    <i class="fas fa-play"></i>
-                </div>
-                <div>
-                    <div class="logo-text">Pro Media Player</div>
-                    <div class="logo-subtitle">8K • Dolby Atmos • AI Enhanced</div>
-                </div>
-            </div>
-            <div class="user-actions">
-                <button class="btn btn-secondary" id="theme-toggle">
-                    <i class="fas fa-palette"></i> Theme
-                </button>
-                <button class="btn btn-secondary" id="upload-btn">
-                    <i class="fas fa-cloud-upload-alt"></i> Upload
-                </button>
-                <button class="btn btn-primary" id="settings-btn">
-                    <i class="fas fa-cogs"></i> Settings
-                </button>
-            </div>
-        </header>
-        
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Sidebar -->
-            <div class="sidebar">
-                <!-- File List -->
-                <div class="sidebar-card">
-                    <div class="card-title">
-                        <i class="fas fa-folder-open"></i>
-                        <span>Media Library</span>
-                        <span style="margin-left: auto; font-size: 12px; color: var(--primary);" id="file-count">0 files</span>
-                    </div>
-                    <div class="file-list" id="file-list">
-                        <!-- Files will be added here -->
-                        <div class="upload-area" id="upload-area">
-                            <i class="fas fa-cloud-upload-alt"></i>
-                            <h3>Drag & Drop Files</h3>
-                            <p>Supports 8K video, lossless audio, images</p>
-                            <input type="file" id="file-input" class="hidden" accept=".mp3,.wav,.flac,.aac,.ogg,.mp4,.avi,.mkv,.mov,.webm,.gif,.png,.jpg,.jpeg,.bmp" multiple>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Audio Enhancements -->
-                <div class="sidebar-card">
-                    <div class="card-title">
-                        <i class="fas fa-sliders-h"></i>
-                        <span>Audio Enhancements</span>
-                    </div>
-                    <div class="enhancement-options">
-                        <div class="enhancement-btn active" data-enhancement="none">
-                            <span>Normal</span>
-                            <div class="enhancement-info">
-                                <span>No processing</span>
-                            </div>
-                        </div>
-                        <div class="enhancement-btn" data-enhancement="dolby">
-                            <span>Dolby Atmos</span>
-                            <div class="enhancement-info">
-                                <i class="fas fa-volume-up"></i>
-                                <span>3D Spatial Audio</span>
-                            </div>
-                        </div>
-                        <div class="enhancement-btn" data-enhancement="bass">
-                            <span>Bass Extreme</span>
-                            <div class="enhancement-info">
-                                <i class="fas fa-drum"></i>
-                                <span>+12dB low-end</span>
-                            </div>
-                        </div>
-                        <div class="enhancement-btn" data-enhancement="clear">
-                            <span>AI Clarity</span>
-                            <div class="enhancement-info">
-                                <i class="fas fa-robot"></i>
-                                <span>Neural enhancement</span>
-                            </div>
-                        </div>
-                        <div class="enhancement-btn" data-enhancement="live">
-                            <span>Live Concert</span>
-                            <div class="enhancement-info">
-                                <i class="fas fa-guitar"></i>
-                                <span>Stage simulation</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Device Optimization -->
-                <div class="sidebar-card">
-                    <div class="card-title">
-                        <i class="fas fa-headphones"></i>
-                        <span>Device Optimization</span>
-                    </div>
-                    <div class="device-options">
-                        <div class="device-btn active" data-device="auto">
-                            <div class="device-icon">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <div>
-                                <div>AI Auto Detect</div>
-                                <div style="font-size: 12px; color: var(--gray);">Smart optimization</div>
-                            </div>
-                        </div>
-                        <div class="device-btn" data-device="home">
-                            <div class="device-icon">
-                                <i class="fas fa-home"></i>
-                            </div>
-                            <div>
-                                <div>Home Theater</div>
-                                <div style="font-size: 12px; color: var(--gray);">Dolby 7.1.4</div>
-                            </div>
-                        </div>
-                        <div class="device-btn" data-device="headphones">
-                            <div class="device-icon">
-                                <i class="fas fa-headphones"></i>
-                            </div>
-                            <div>
-                                <div>Gaming Headset</div>
-                                <div style="font-size: 12px; color: var(--gray);">Surround sound</div>
-                            </div>
-                        </div>
-                        <div class="device-btn" data-device="earphones">
-                            <div class="device-icon">
-                                <i class="fas fa-earbuds"></i>
-                            </div>
-                            <div>
-                                <div>True Wireless</div>
-                                <div style="font-size: 12px; color: var(--gray);">Bluetooth optimized</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Live Streaming (New Feature) -->
-                <div class="sidebar-card streaming-panel">
-                    <div class="streaming-header">
-                        <i class="fas fa-satellite-dish" style="color: var(--success);"></i>
-                        <span style="font-weight: 700;">Live Streaming</span>
-                        <span class="live-badge">LIVE</span>
-                    </div>
-                    <input type="text" class="stream-input" id="stream-url" placeholder="Enter stream URL (RTMP, HLS, DASH)">
-                    <button class="btn btn-primary" id="connect-stream" style="width: 100%;">
-                        <i class="fas fa-play-circle"></i> Connect Stream
-                    </button>
-                </div>
-                
-                <!-- Stats -->
-                <div class="sidebar-card">
-                    <div class="stats">
-                        <div class="stat-item">
-                            <div class="stat-value" id="bitrate-display">0</div>
-                            <div class="stat-label">Bitrate (Mbps)</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-value" id="sample-rate">192</div>
-                            <div class="stat-label">Sample Rate (kHz)</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-value" id="channels">7.1.4</div>
-                            <div class="stat-label">Channels</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-value" id="latency">5</div>
-                            <div class="stat-label">Latency (ms)</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Main Player -->
-            <div class="player-card">
-                <!-- Media Display -->
-                <div class="media-display-container">
-                    <video id="media-display" class="hidden"></video>
-                    <img id="image-display" class="hidden" alt="Image">
-                    
-                    <!-- Media Overlay -->
-                    <div class="media-overlay"></div>
-                    
-                    <!-- 3D Visualization Canvas -->
-                    <div class="visualization-container">
-                        <canvas id="canvas-3d"></canvas>
-                    </div>
-                    
-                    <!-- AI Enhancement Indicator -->
-                    <div class="ai-indicator" id="ai-indicator">
-                        <i class="fas fa-robot"></i>
-                        <span>AI Enhancement Active</span>
-                    </div>
-                    
-                    <!-- Fullscreen Button -->
-                    <button class="fullscreen-btn" id="fullscreen-btn">
-                        <i class="fas fa-expand"></i>
-                    </button>
-                    
-                    <!-- Picture-in-Picture Button -->
-                    <button class="pip-btn" id="pip-btn" title="Picture-in-Picture">
-                        <i class="fas fa-layer-group"></i>
-                    </button>
-                    
-                    <!-- Visualization Selector -->
-                    <div class="visualization-selector">
-                        <button class="viz-btn active" data-viz="waves">
-                            <i class="fas fa-wave-square"></i> Waves
-                        </button>
-                        <button class="viz-btn" data-viz="bars">
-                            <i class="fas fa-chart-bar"></i> Bars
-                        </button>
-                        <button class="viz-btn" data-viz="particles">
-                            <i class="fas fa-atom"></i> Particles
-                        </button>
-                        <button class="viz-btn" data-viz="spectrum">
-                            <i class="fas fa-chart-line"></i> Spectrum
-                        </button>
-                        <button class="viz-btn" data-viz="sphere">
-                            <i class="fas fa-globe-americas"></i> 3D Sphere
-                        </button>
-                        <button class="viz-btn" data-viz="neural">
-                            <i class="fas fa-network-wired"></i> Neural
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Equalizer Panel -->
-                <div class="equalizer-panel" id="equalizer-panel">
-                    <div class="card-title">
-                        <i class="fas fa-sliders-h"></i>
-                        <span>10-Band Equalizer</span>
-                    </div>
-                    <div class="equalizer-sliders" id="equalizer-sliders">
-                        <!-- EQ sliders will be added here -->
-                    </div>
-                </div>
-                
-                <!-- Player Controls -->
-                <div class="player-controls">
-                    <div class="control-top">
-                        <div class="now-playing">
-                            <div class="track-title" id="now-playing-title">
-                                No Media Selected
-                                <span class="quality-badge ai-badge">
-                                    <i class="fas fa-robot"></i>
-                                    <span>AI Enhanced</span>
-                                </span>
-                            </div>
-                            <div class="track-info">
-                                <span id="file-type">Select a file to begin</span>
-                                <span class="quality-badge">
-                                    <i class="fas fa-hd"></i>
-                                    <span id="quality-label">8K Ready</span>
-                                </span>
-                            </div>
-                        </div>
-                        
-                        <!-- Bitrate Selector -->
-                        <div class="bitrate-selector">
-                            <span style="color: var(--gray); font-size: 14px;">Quality:</span>
-                            <button class="bitrate-btn active" data-bitrate="original">Original</button>
-                            <button class="bitrate-btn" data-bitrate="low">720p</button>
-                            <button class="bitrate-btn" data-bitrate="high">1080p</button>
-                            <button class="bitrate-btn" data-bitrate="highest">4K/8K</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Progress Bar -->
-                    <div class="progress-container">
-                        <div class="progress-bar" id="progress-bar">
-                            <div class="progress" id="progress"></div>
-                        </div>
-                        <div class="progress-time">
-                            <span id="current-time">0:00</span>
-                            <span id="duration">0:00</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Control Buttons -->
-                    <div class="control-buttons">
-                        <button class="control-btn" id="shuffle-btn" title="Shuffle">
-                            <i class="fas fa-random"></i>
-                        </button>
-                        <button class="control-btn" id="prev-btn" title="Previous">
-                            <i class="fas fa-step-backward"></i>
-                        </button>
-                        <button class="control-btn" id="rewind-btn" title="Rewind 10s">
-                            <i class="fas fa-backward"></i>
-                        </button>
-                        <button class="control-btn play-btn" id="play-btn" title="Play/Pause">
-                            <i class="fas fa-play" id="play-icon"></i>
-                        </button>
-                        <button class="control-btn" id="forward-btn" title="Forward 10s">
-                            <i class="fas fa-forward"></i>
-                        </button>
-                        <button class="control-btn" id="next-btn" title="Next">
-                            <i class="fas fa-step-forward"></i>
-                        </button>
-                        <button class="control-btn" id="repeat-btn" title="Repeat">
-                            <i class="fas fa-redo"></i>
-                        </button>
-                    </div>
-                    
-                    <!-- Audio Controls -->
-                    <div class="audio-controls">
-                        <div class="volume-container">
-                            <i class="fas fa-volume-down"></i>
-                            <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="80">
-                            <i class="fas fa-volume-up"></i>
-                            <span id="volume-percent">80%</span>
-                        </div>
-                        
-                        <div class="device-options" style="display: flex; gap: 8px;">
-                            <button class="control-btn" id="eq-toggle" title="Equalizer">
-                                <i class="fas fa-sliders-h"></i>
-                            </button>
-                            <button class="control-btn" id="effects-toggle" title="Audio Effects">
-                                <i class="fas fa-magic"></i>
-                            </button>
-                            <button class="control-btn" id="speed-toggle" title="Playback Speed">
-                                <i class="fas fa-tachometer-alt"></i>
-                            </button>
-                            <button class="control-btn" id="sleep-toggle" title="Sleep Timer">
-                                <i class="fas fa-clock"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
+
+<div class="container">
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon"><span class="material-symbols-rounded">movie_filter</span></div>
+            <div class="logo-text">
+                <h1>Ultimate Pro Media</h1>
+                <p>Cinematic Video Engine & DSP Audio Fix</p>
             </div>
         </div>
-    </div>
+        <div class="header-actions">
+            <button class="m3-btn btn-tonal" id="btn-fullscreen">
+                <span class="material-symbols-rounded">fullscreen</span> Fullscreen
+            </button>
+        </div>
+    </header>
 
-    <script>
-        // Advanced Pro Media Player with Cutting-Edge Features
-        class AdvancedProMediaPlayer {
-            constructor() {
-                // State
-                this.files = [];
-                this.currentIndex = -1;
-                this.currentMedia = null;
-                this.isPlaying = false;
-                this.volume = 0.8;
-                this.isFullscreen = false;
-                this.isPip = false;
-                this.currentBitrate = 'original';
-                this.currentEnhancement = 'none';
-                this.currentDevice = 'auto';
-                this.currentVisualization = 'waves';
-                this.playbackSpeed = 1.0;
-                this.isShuffle = false;
-                this.isRepeat = false;
-                this.isEqOpen = false;
-                this.theme = 'dark';
-                this.liveStreamUrl = '';
-                this.isStreaming = false;
-                this.sleepTimer = null;
-                this.eqSettings = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-                
-                // Audio Context for advanced enhancements
-                this.audioContext = null;
-                this.sourceNode = null;
-                this.gainNode = null;
-                this.analyser = null;
-                this.eqNodes = [];
-                this.compressor = null;
-                this.reverb = null;
-                this.delay = null;
-                
-                // Visualization
-                this.canvas = document.getElementById('canvas-3d');
-                this.ctx = this.canvas.getContext('2d');
-                this.visualizationInterval = null;
-                this.audioData = null;
-                this.particles = [];
-                
-                // Particles background
-                this.particlesCanvas = document.getElementById('particles-bg');
-                this.particlesCtx = this.particlesCanvas.getContext('2d');
-                this.bgParticles = [];
-                this.initParticles();
-                
-                // DOM Elements
-                this.elements = {
-                    // Media displays
-                    mediaDisplay: document.getElementById('media-display'),
-                    imageDisplay: document.getElementById('image-display'),
-                    canvas3d: this.canvas,
-                    particlesCanvas: this.particlesCanvas,
+    <div class="main-grid">
+        <aside class="sidebar-scroll">
+            <div class="m3-card">
+                <div class="card-header"><span class="material-symbols-rounded">folder_open</span> Media Library</div>
+                <div class="upload-zone" id="upload-zone">
+                    <span class="material-symbols-rounded">video_file</span>
+                    <p style="font-weight: 500;">Add Video/Audio Files</p>
+                </div>
+                <div class="file-list" id="file-list"></div>
+                <input type="file" id="file-input" class="hidden" accept="audio/*, video/*, image/*" multiple>
+            </div>
+
+            <div class="m3-card">
+                <div class="card-header"><span class="material-symbols-rounded">4k</span> Video Engine</div>
+                <p style="font-size: 12px; color: var(--md-sys-color-on-surface-variant);">Applies color grading & sharpness.</p>
+                <div class="quality-selector">
+                    <button class="q-btn" data-q="480p">480P</button>
+                    <button class="q-btn" data-q="720p">720P</button>
+                    <button class="q-btn active" data-q="1080p">1080P</button>
+                    <button class="q-btn" data-q="2k">2K</button>
+                    <button class="q-btn" data-q="4k">4K HDR</button>
+                </div>
+            </div>
+
+            <div class="m3-card">
+                <div class="card-header"><span class="material-symbols-rounded">graphic_eq</span> Audio Enhancers</div>
+                <div class="option-list">
+                    <button class="option-btn" data-dsp="cam_fix">
+                        <div class="option-left">
+                            <span class="material-symbols-rounded">mic_external_off</span>
+                            <span>Theater Print Restoration</span>
+                        </div>
+                        <span class="badge badge-cam">FIX CAM</span>
+                    </button>
                     
-                    // Player info
-                    nowPlayingTitle: document.getElementById('now-playing-title'),
-                    fileType: document.getElementById('file-type'),
-                    qualityLabel: document.getElementById('quality-label'),
-                    fileCount: document.getElementById('file-count'),
-                    aiIndicator: document.getElementById('ai-indicator'),
+                    <button class="option-btn" data-dsp="movie">
+                        <div class="option-left">
+                            <span class="material-symbols-rounded">theaters</span>
+                            <span>Cinematic Movie</span>
+                        </div>
+                        <span class="badge badge-pro">DEEP BASS</span>
+                    </button>
+
+                    <button class="option-btn" data-dsp="music">
+                        <div class="option-left">
+                            <span class="material-symbols-rounded">music_note</span>
+                            <span>Music Mode (Smiley EQ)</span>
+                        </div>
+                    </button>
+
+                    <button class="option-btn active" data-dsp="flat">
+                        <div class="option-left">
+                            <span class="material-symbols-rounded">check_circle</span>
+                            <span>Studio Flat (Direct)</span>
+                        </div>
+                    </button>
                     
-                    // Controls
-                    playBtn: document.getElementById('play-btn'),
-                    playIcon: document.getElementById('play-icon'),
-                    prevBtn: document.getElementById('prev-btn'),
-                    nextBtn: document.getElementById('next-btn'),
-                    rewindBtn: document.getElementById('rewind-btn'),
-                    forwardBtn: document.getElementById('forward-btn'),
-                    shuffleBtn: document.getElementById('shuffle-btn'),
-                    repeatBtn: document.getElementById('repeat-btn'),
-                    progressBar: document.getElementById('progress-bar'),
-                    progress: document.getElementById('progress'),
-                    currentTime: document.getElementById('current-time'),
-                    duration: document.getElementById('duration'),
-                    volumeSlider: document.getElementById('volume-slider'),
-                    volumePercent: document.getElementById('volume-percent'),
-                    fullscreenBtn: document.getElementById('fullscreen-btn'),
-                    pipBtn: document.getElementById('pip-btn'),
-                    eqToggle: document.getElementById('eq-toggle'),
-                    speedToggle: document.getElementById('speed-toggle'),
-                    sleepToggle: document.getElementById('sleep-toggle'),
-                    themeToggle: document.getElementById('theme-toggle'),
-                    
-                    // Settings
-                    bitrateButtons: document.querySelectorAll('.bitrate-btn'),
-                    enhancementButtons: document.querySelectorAll('.enhancement-btn'),
-                    deviceButtons: document.querySelectorAll('.device-btn'),
-                    vizButtons: document.querySelectorAll('.viz-btn'),
-                    
-                    // Upload
-                    uploadArea: document.getElementById('upload-area'),
-                    fileInput: document.getElementById('file-input'),
-                    fileList: document.getElementById('file-list'),
-                    
-                    // Stats
-                    bitrateDisplay: document.getElementById('bitrate-display'),
-                    sampleRate: document.getElementById('sample-rate'),
-                    channels: document.getElementById('channels'),
-                    latency: document.getElementById('latency'),
-                    
-                    // New features
-                    equalizerPanel: document.getElementById('equalizer-panel'),
-                    equalizerSliders: document.getElementById('equalizer-sliders'),
-                    streamUrl: document.getElementById('stream-url'),
-                    connectStream: document.getElementById('connect-stream')
-                };
+                    <button class="option-btn" data-dsp="alac">
+                        <div class="option-left">
+                            <span class="material-symbols-rounded">workspace_premium</span>
+                            <span>Lossless Prime</span>
+                        </div>
+                        <span class="badge badge-alac">24-BIT</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="player-area">
+            <div class="display-container" id="display-container">
+                <video id="media-video" class="hidden"></video>
+                <img id="media-image" class="hidden" alt="Media Artwork">
+                <canvas id="visualizer-canvas"></canvas>
                 
-                // Initialize
-                this.initCanvas();
-                this.initEqualizer();
-                this.bindEvents();
-                this.setupDefaultFiles();
-                this.animateParticles();
-            }
-            
-            initParticles() {
-                // Create particles for background
-                const particleCount = 60;
-                for (let i = 0; i < particleCount; i++) {
-                    this.bgParticles.push({
-                        x: Math.random() * window.innerWidth,
-                        y: Math.random() * window.innerHeight,
-                        size: Math.random() * 3 + 1,
-                        speedX: Math.random() * 0.5 - 0.25,
-                        speedY: Math.random() * 0.5 - 0.25,
-                        color: `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 100 + 155)}, 241, ${Math.random() * 0.3 + 0.1})`
-                    });
-                }
-                
-                // Resize particles canvas
-                this.resizeParticlesCanvas();
-                window.addEventListener('resize', () => this.resizeParticlesCanvas());
-            }
-            
-            resizeParticlesCanvas() {
-                this.particlesCanvas.width = window.innerWidth;
-                this.particlesCanvas.height = window.innerHeight;
-            }
-            
-            animateParticles() {
-                this.particlesCtx.clearRect(0, 0, this.particlesCanvas.width, this.particlesCanvas.height);
-                
-                // Update and draw particles
-                for (let particle of this.bgParticles) {
-                    particle.x += particle.speedX;
-                    particle.y += particle.speedY;
-                    
-                    // Bounce off edges
-                    if (particle.x <= 0 || particle.x >= this.particlesCanvas.width) particle.speedX *= -1;
-                    if (particle.y <= 0 || particle.y >= this.particlesCanvas.height) particle.speedY *= -1;
-                    
-                    // Draw particle
-                    this.particlesCtx.beginPath();
-                    this.particlesCtx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-                    this.particlesCtx.fillStyle = particle.color;
-                    this.particlesCtx.fill();
-                    
-                    // Draw connections
-                    for (let otherParticle of this.bgParticles) {
-                        const dx = particle.x - otherParticle.x;
-                        const dy = particle.y - otherParticle.y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (distance < 100) {
-                            this.particlesCtx.beginPath();
-                            this.particlesCtx.strokeStyle = `rgba(99, 102, 241, ${0.1 * (1 - distance/100)})`;
-                            this.particlesCtx.lineWidth = 0.5;
-                            this.particlesCtx.moveTo(particle.x, particle.y);
-                            this.particlesCtx.lineTo(otherParticle.x, otherParticle.y);
-                            this.particlesCtx.stroke();
-                        }
-                    }
-                }
-                
-                requestAnimationFrame(() => this.animateParticles());
-            }
-            
-            initCanvas() {
-                // Set canvas size
-                this.resizeCanvas();
-                window.addEventListener('resize', () => this.resizeCanvas());
-            }
-            
-            resizeCanvas() {
-                const container = document.querySelector('.media-display-container');
-                this.canvas.width = container.clientWidth;
-                this.canvas.height = container.clientHeight;
-            }
-            
-            initEqualizer() {
-                const frequencies = [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
-                
-                frequencies.forEach((freq, index) => {
-                    const sliderContainer = document.createElement('div');
-                    sliderContainer.className = 'eq-slider-container';
-                    
-                    const slider = document.createElement('input');
-                    slider.type = 'range';
-                    slider.className = 'eq-slider';
-                    slider.min = '-12';
-                    slider.max = '12';
-                    slider.value = '0';
-                    slider.step = '1';
-                    
-                    const freqLabel = document.createElement('div');
-                    freqLabel.className = 'eq-freq';
-                    freqLabel.textContent = freq >= 1000 ? `${freq/1000}k` : freq;
-                    
-                    slider.addEventListener('input', (e) => {
-                        this.eqSettings[index] = parseInt(e.target.value);
-                        this.applyEqualizer();
-                    });
-                    
-                    sliderContainer.appendChild(slider);
-                    sliderContainer.appendChild(freqLabel);
-                    this.elements.equalizerSliders.appendChild(sliderContainer);
-                });
-            }
-            
-            setupDefaultFiles() {
-                // No sample files - empty library
-                this.renderFileList();
-            }
-            
-            bindEvents() {
-                // Upload
-                this.elements.uploadArea.addEventListener('click', () => {
-                    this.elements.fileInput.click();
-                });
-                
-                this.elements.fileInput.addEventListener('change', (e) => {
-                    this.handleFiles(e.target.files);
-                    e.target.value = '';
-                });
-                
-                // Drag and drop
-                this.elements.uploadArea.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    this.elements.uploadArea.style.borderColor = 'var(--primary)';
-                    this.elements.uploadArea.style.background = 'rgba(99, 102, 241, 0.15)';
-                });
-                
-                this.elements.uploadArea.addEventListener('dragleave', () => {
-                    this.elements.uploadArea.style.borderColor = '';
-                    this.elements.uploadArea.style.background = '';
-                });
-                
-                this.elements.uploadArea.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    this.elements.uploadArea.style.borderColor = '';
-                    this.elements.uploadArea.style.background = '';
-                    this.handleFiles(e.dataTransfer.files);
-                });
-                
-                // Player controls
-                this.elements.playBtn.addEventListener('click', () => this.togglePlayback());
-                this.elements.prevBtn.addEventListener('click', () => this.previous());
-                this.elements.nextBtn.addEventListener('click', () => this.next());
-                this.elements.rewindBtn.addEventListener('click', () => this.rewind(10));
-                this.elements.forwardBtn.addEventListener('click', () => this.forward(10));
-                this.elements.shuffleBtn.addEventListener('click', () => this.toggleShuffle());
-                this.elements.repeatBtn.addEventListener('click', () => this.toggleRepeat());
-                this.elements.progressBar.addEventListener('click', (e) => this.seek(e));
-                this.elements.volumeSlider.addEventListener('input', (e) => this.setVolume(e.target.value));
-                this.elements.fullscreenBtn.addEventListener('click', () => this.toggleFullscreen());
-                this.elements.pipBtn.addEventListener('click', () => this.togglePictureInPicture());
-                this.elements.eqToggle.addEventListener('click', () => this.toggleEqualizer());
-                this.elements.speedToggle.addEventListener('click', () => this.cyclePlaybackSpeed());
-                this.elements.sleepToggle.addEventListener('click', () => this.setSleepTimer());
-                this.elements.themeToggle.addEventListener('click', () => this.toggleTheme());
-                
-                // Settings
-                this.elements.bitrateButtons.forEach(btn => {
-                    btn.addEventListener('click', (e) => this.setBitrate(e.target.dataset.bitrate));
-                });
-                
-                this.elements.enhancementButtons.forEach(btn => {
-                    btn.addEventListener('click', (e) => this.setEnhancement(e.currentTarget.dataset.enhancement));
-                });
-                
-                this.elements.deviceButtons.forEach(btn => {
-                    btn.addEventListener('click', (e) => this.setDevice(e.currentTarget.dataset.device));
-                });
-                
-                this.elements.vizButtons.forEach(btn => {
-                    btn.addEventListener('click', (e) => this.setVisualization(e.target.dataset.viz));
-                });
-                
-                // Live streaming
-                this.elements.connectStream.addEventListener('click', () => this.connectToStream());
-                
-                // Fullscreen change
-                document.addEventListener('fullscreenchange', () => {
-                    this.isFullscreen = !!document.fullscreenElement;
-                    this.updateFullscreenButton();
-                });
-                
-                // Picture-in-picture change
-                document.addEventListener('enterpictureinpicture', () => {
-                    this.isPip = true;
-                });
-                
-                document.addEventListener('leavepictureinpicture', () => {
-                    this.isPip = false;
-                });
-                
-                // Keyboard shortcuts
-                document.addEventListener('keydown', (e) => this.handleKeyboardShortcuts(e));
-            }
-            
-            handleKeyboardShortcuts(e) {
-                // Don't trigger if user is typing in an input
-                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-                
-                switch(e.key) {
-                    case ' ':
-                        e.preventDefault();
-                        this.togglePlayback();
-                        break;
-                    case 'ArrowLeft':
-                        e.preventDefault();
-                        this.rewind(5);
-                        break;
-                    case 'ArrowRight':
-                        e.preventDefault();
-                        this.forward(5);
-                        break;
-                    case 'ArrowUp':
-                        e.preventDefault();
-                        this.adjustVolume(this.volume + 0.1);
-                        break;
-                    case 'ArrowDown':
-                        e.preventDefault();
-                        this.adjustVolume(this.volume - 0.1);
-                        break;
-                    case 'f':
-                    case 'F':
-                        this.toggleFullscreen();
-                        break;
-                    case 'm':
-                    case 'M':
-                        this.toggleMute();
-                        break;
-                    case 's':
-                    case 'S':
-                        this.toggleShuffle();
-                        break;
-                    case 'r':
-                    case 'R':
-                        this.toggleRepeat();
-                        break;
-                }
-            }
-            
-            handleFiles(fileList) {
-                for (let i = 0; i < fileList.length; i++) {
-                    const file = fileList[i];
-                    const url = URL.createObjectURL(file);
-                    
-                    // Detect file type
-                    const type = this.detectFileType(file);
-                    
-                    // Add to files array
-                    this.files.push({
-                        id: Date.now() + i,
-                        name: file.name,
-                        type: type,
-                        url: url,
-                        size: this.formatFileSize(file.size),
-                        fileObject: file,
-                        bitrate: this.estimateBitrate(file, type),
-                        duration: 0,
-                        resolution: this.estimateResolution(file, type)
-                    });
-                }
-                
-                // Render updated file list
-                this.renderFileList();
-                
-                // If first file, load it
-                if (this.currentIndex === -1 && this.files.length > 0) {
-                    this.loadFile(0);
-                }
-            }
-            
-            detectFileType(file) {
-                const name = file.name.toLowerCase();
-                if (name.endsWith('.mp3') || name.endsWith('.wav') || name.endsWith('.flac') || name.endsWith('.aac') || name.endsWith('.ogg')) {
-                    return 'audio';
-                } else if (name.endsWith('.mp4') || name.endsWith('.avi') || name.endsWith('.mkv') || name.endsWith('.mov') || name.endsWith('.webm')) {
-                    return 'video';
-                } else if (name.endsWith('.gif')) {
-                    return 'gif';
-                } else if (name.endsWith('.png') || name.endsWith('.jpg') || name.endsWith('.jpeg') || name.endsWith('.bmp')) {
-                    return 'image';
-                }
-                return 'unknown';
-            }
-            
-            estimateBitrate(file, type) {
-                // Estimate bitrate based on file size and type
-                let estimatedBitrate = 128; // Default
-                
-                if (type === 'audio') {
-                    // For audio files, estimate based on size and typical duration
-                    estimatedBitrate = Math.min(320, Math.max(64, (file.size / 1024) / 5));
-                } else if (type === 'video') {
-                    // For video files, higher bitrate
-                    estimatedBitrate = Math.min(50000, Math.max(500, (file.size / 1024) / 2));
-                }
-                
-                return Math.round(estimatedBitrate / 100) / 10; // Convert to Mbps
-            }
-            
-            estimateResolution(file, type) {
-                if (type === 'video') {
-                    // Simulate resolution detection
-                    const size = file.size;
-                    if (size > 500 * 1024 * 1024) return '8K';
-                    if (size > 100 * 1024 * 1024) return '4K';
-                    if (size > 50 * 1024 * 1024) return '1080p';
-                    if (size > 10 * 1024 * 1024) return '720p';
-                    return '480p';
-                }
-                return 'N/A';
-            }
-            
-            renderFileList() {
-                // Update file count
-                this.elements.fileCount.textContent = `${this.files.length} ${this.files.length === 1 ? 'file' : 'files'}`;
-                
-                // Clear current list but keep upload area
-                const uploadArea = this.elements.uploadArea.cloneNode(true);
-                this.elements.fileList.innerHTML = '';
-                this.elements.fileList.appendChild(uploadArea);
-                
-                // Rebind upload events for cloned area
-                const newUploadArea = this.elements.fileList.querySelector('.upload-area');
-                const newFileInput = this.elements.fileList.querySelector('#file-input');
-                
-                newUploadArea.addEventListener('click', () => newFileInput.click());
-                newUploadArea.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    newUploadArea.style.borderColor = 'var(--primary)';
-                    newUploadArea.style.background = 'rgba(99, 102, 241, 0.15)';
-                });
-                newUploadArea.addEventListener('dragleave', () => {
-                    newUploadArea.style.borderColor = '';
-                    newUploadArea.style.background = '';
-                });
-                newUploadArea.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    newUploadArea.style.borderColor = '';
-                    newUploadArea.style.background = '';
-                    this.handleFiles(e.dataTransfer.files);
-                });
-                
-                newFileInput.addEventListener('change', (e) => {
-                    this.handleFiles(e.target.files);
-                    e.target.value = '';
-                });
-                
-                // Add files to list
-                this.files.forEach((file, index) => {
-                    const fileItem = this.createFileItem(file, index);
-                    this.elements.fileList.insertBefore(fileItem, newUploadArea);
-                });
-            }
-            
-            createFileItem(file, index) {
-                const item = document.createElement('div');
-                item.className = `file-item ${index === this.currentIndex ? 'active' : ''}`;
-                item.dataset.index = index;
-                
-                // Determine icon
-                let icon = 'fa-file';
-                if (file.type === 'audio') icon = 'fa-music';
-                else if (file.type === 'video') icon = 'fa-video';
-                else if (file.type === 'gif') icon = 'fa-film';
-                else if (file.type === 'image') icon = 'fa-image';
-                
-                // Format bitrate
-                const bitrateDisplay = file.type === 'video' ? `${file.bitrate} Mbps` : `${file.bitrate * 1000} kbps`;
-                
-                item.innerHTML = `
-                    <div class="file-icon">
-                        <i class="fas ${icon}"></i>
+                <div class="viz-controls" id="viz-controls">
+                    <button class="viz-tab active" data-viz="fluid">Fluid Waves</button>
+                    <button class="viz-tab" data-viz="bars">Neon Bars</button>
+                    <button class="viz-tab" data-viz="off">Viz Off (Video)</button>
+                </div>
+            </div>
+
+            <div class="control-bar">
+                <div class="track-info-row">
+                    <div class="track-titles">
+                        <h2 id="track-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px;">No Media Selected</h2>
+                        <p id="track-meta">Status: Waiting for file...</p>
                     </div>
-                    <div class="file-info">
-                        <div class="file-name">${file.name}</div>
-                        <div class="file-details">
-                            <span>${file.type.toUpperCase()}</span>
-                            <span>${file.size}</span>
-                            <span>${bitrateDisplay}</span>
-                            ${file.resolution !== 'N/A' ? `<span>${file.resolution}</span>` : ''}
+                </div>
+                
+                <div class="progress-wrapper">
+                    <div class="progress-track" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+                    <div class="time-row"><span id="time-current">0:00</span><span id="time-total">0:00</span></div>
+                </div>
+                
+                <div class="playback-controls">
+                    <div style="width: 30%;"></div>
+                    <div class="center-controls">
+                        <button class="icon-btn" id="btn-shuffle" title="Shuffle"><span class="material-symbols-rounded">shuffle</span></button>
+                        <button class="icon-btn" id="btn-prev" title="Previous"><span class="material-symbols-rounded">skip_previous</span></button>
+                        <button class="play-pause-btn" id="btn-play"><span class="material-symbols-rounded" id="play-icon">play_arrow</span></button>
+                        <button class="icon-btn" id="btn-next" title="Next"><span class="material-symbols-rounded">skip_next</span></button>
+                        <button class="icon-btn" id="btn-repeat" title="Repeat"><span class="material-symbols-rounded">repeat</span></button>
+                    </div>
+                    
+                    <div class="side-controls">
+                        <div class="slider-row" title="Left/Right Balance">
+                            <span class="slider-label">L</span>
+                            <input type="range" id="pan-slider" min="-100" max="100" value="0">
+                            <span class="slider-label">R</span>
+                        </div>
+                        <div class="slider-row" title="Master Volume">
+                            <span class="material-symbols-rounded" style="font-size: 20px;">volume_down</span>
+                            <input type="range" id="volume-slider" min="0" max="100" value="100">
+                            <span class="material-symbols-rounded" style="font-size: 20px;">volume_up</span>
                         </div>
                     </div>
-                `;
-                
-                item.addEventListener('click', () => this.loadFile(index));
-                
-                return item;
-            }
-            
-            loadFile(index) {
-                // Stop current playback
-                if (this.currentMedia) {
-                    this.currentMedia.pause();
-                    this.isPlaying = false;
-                    this.elements.playIcon.className = 'fas fa-play';
-                    this.stopVisualization();
-                }
-                
-                // Cleanup audio nodes
-                this.cleanupAudioNodes();
-                
-                // Update index
-                this.currentIndex = index;
-                const file = this.files[index];
-                
-                // Update UI
-                this.elements.nowPlayingTitle.textContent = file.name;
-                this.elements.fileType.textContent = `${file.type.toUpperCase()} • ${file.size} • ${file.resolution !== 'N/A' ? file.resolution : ''}`;
-                this.elements.bitrateDisplay.textContent = file.bitrate;
-                
-                // Update active file in list
-                document.querySelectorAll('.file-item').forEach((item, i) => {
-                    item.classList.toggle('active', i === index);
-                });
-                
-                // Hide all displays
-                this.elements.mediaDisplay.classList.add('hidden');
-                this.elements.imageDisplay.classList.add('hidden');
-                
-                // Load based on file type
-                if (file.type === 'audio') {
-                    this.loadAudio(file);
-                } else if (file.type === 'video') {
-                    this.loadVideo(file);
-                } else if (file.type === 'image' || file.type === 'gif') {
-                    this.loadImage(file);
-                }
-                
-                // Apply current settings
-                this.applyBitrateSettings();
-                this.applyAudioEnhancement();
-                this.applyDeviceOptimization();
-                this.applyEqualizer();
-                
-                // Start visualization if audio
-                if (file.type === 'audio') {
-                    this.startVisualization();
-                }
-                
-                // Show AI indicator for enhanced files
-                this.elements.aiIndicator.style.display = this.currentEnhancement !== 'none' ? 'flex' : 'none';
-            }
-            
-            loadAudio(file) {
-                const audio = new Audio();
-                audio.src = file.url;
-                audio.volume = this.volume;
-                audio.preload = 'auto';
-                audio.playbackRate = this.playbackSpeed;
-                
-                // Set up event listeners
-                audio.addEventListener('loadedmetadata', () => {
-                    this.elements.duration.textContent = this.formatTime(audio.duration);
-                    file.duration = audio.duration;
-                    
-                    // Setup Web Audio API for enhancements
-                    this.setupAudioProcessing(audio);
-                });
-                
-                audio.addEventListener('timeupdate', () => {
-                    this.updateProgress(audio);
-                });
-                
-                audio.addEventListener('ended', () => {
-                    this.isPlaying = false;
-                    this.elements.playIcon.className = 'fas fa-play';
-                    if (this.isRepeat) {
-                        audio.currentTime = 0;
-                        this.play();
-                    } else {
-                        this.next();
-                    }
-                });
-                
-                this.currentMedia = audio;
-                
-                // Show quality label
-                this.elements.qualityLabel.textContent = 'Hi-Res Audio';
-                
-                // Update stats
-                this.updateAudioStats();
-            }
-            
-            loadVideo(file) {
-                const video = document.createElement('video');
-                video.src = file.url;
-                video.volume = this.volume;
-                video.preload = 'auto';
-                video.controls = false;
-                video.playbackRate = this.playbackSpeed;
-                
-                // Set up event listeners
-                video.addEventListener('loadedmetadata', () => {
-                    this.elements.duration.textContent = this.formatTime(video.duration);
-                    file.duration = video.duration;
-                    this.elements.mediaDisplay = video;
-                    this.elements.mediaDisplay.classList.remove('hidden');
-                });
-                
-                video.addEventListener('timeupdate', () => {
-                    this.updateProgress(video);
-                });
-                
-                video.addEventListener('ended', () => {
-                    this.isPlaying = false;
-                    this.elements.playIcon.className = 'fas fa-play';
-                    if (this.isRepeat) {
-                        video.currentTime = 0;
-                        this.play();
-                    } else {
-                        this.next();
-                    }
-                });
-                
-                this.currentMedia = video;
-                this.elements.mediaDisplay = video;
-                this.elements.mediaDisplay.classList.remove('hidden');
-                
-                // Show quality label
-                this.elements.qualityLabel.textContent = `${file.resolution} Video`;
-            }
-            
-            loadImage(file) {
-                const img = new Image();
-                img.src = file.url;
-                
-                img.onload = () => {
-                    this.elements.imageDisplay.src = file.url;
-                    this.elements.imageDisplay.classList.remove('hidden');
-                    this.elements.duration.textContent = '--:--';
-                };
-                
-                this.currentMedia = img;
-                
-                // Hide visualization
-                this.stopVisualization();
-                
-                // Show quality label
-                this.elements.qualityLabel.textContent = 'HD Image';
-            }
-            
-            setupAudioProcessing(audioElement) {
-                // Create audio context
-                this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                
-                // Create source node
-                this.sourceNode = this.audioContext.createMediaElementSource(audioElement);
-                
-                // Create gain node for volume
-                this.gainNode = this.audioContext.createGain();
-                this.gainNode.gain.value = this.volume;
-                
-                // Create compressor for dynamics control
-                this.compressor = this.audioContext.createDynamicsCompressor();
-                this.compressor.threshold.value = -24;
-                this.compressor.knee.value = 30;
-                this.compressor.ratio.value = 12;
-                this.compressor.attack.value = 0.003;
-                this.compressor.release.value = 0.25;
-                
-                // Create analyser for visualization
-                this.analyser = this.audioContext.createAnalyser();
-                this.analyser.fftSize = 4096;
-                this.analyser.smoothingTimeConstant = 0.8;
-                
-                // Create data array for analyser
-                const bufferLength = this.analyser.frequencyBinCount;
-                this.audioData = new Uint8Array(bufferLength);
-                
-                // Connect default chain
-                this.sourceNode.connect(this.gainNode);
-                this.gainNode.connect(this.compressor);
-                this.compressor.connect(this.analyser);
-                this.analyser.connect(this.audioContext.destination);
-                
-                // Resume audio context
-                if (this.audioContext.state === 'suspended') {
-                    this.audioContext.resume();
-                }
-            }
-            
-            applyAudioEnhancement() {
-                if (!this.audioContext || !this.sourceNode) return;
-                
-                // Disconnect all nodes
-                this.sourceNode.disconnect();
-                this.gainNode.disconnect();
-                this.compressor.disconnect();
-                this.analyser.disconnect();
-                
-                // Cleanup EQ nodes
-                this.eqNodes.forEach(node => node.disconnect());
-                this.eqNodes = [];
-                
-                // Reconnect base chain
-                let lastNode = this.sourceNode;
-                lastNode.connect(this.gainNode);
-                
-                // Apply enhancement based on setting
-                switch (this.currentEnhancement) {
-                    case 'dolby':
-                        // Simulate Dolby Atmos with spatial audio
-                        this.createReverb();
-                        this.createDelay();
-                        
-                        // Split into multiple channels (simulated)
-                        const splitter = this.audioContext.createChannelSplitter(2);
-                        const merger = this.audioContext.createChannelMerger(2);
-                        
-                        this.gainNode.connect(splitter);
-                        
-                        // Process left channel
-                        const leftGain = this.audioContext.createGain();
-                        splitter.connect(leftGain, 0);
-                        
-                        // Process right channel with slight delay for spatial effect
-                        const rightDelay = this.audioContext.createDelay();
-                        rightDelay.delayTime.value = 0.01;
-                        splitter.connect(rightDelay, 1);
-                        
-                        // Reconnect to merger
-                        leftGain.connect(merger, 0, 0);
-                        rightDelay.connect(merger, 0, 1);
-                        
-                        lastNode = merger;
-                        this.eqNodes.push(splitter, merger, leftGain, rightDelay);
-                        break;
-                        
-                    case 'bass':
-                        // Extreme bass boost
-                        const bassFilter = this.audioContext.createBiquadFilter();
-                        bassFilter.type = 'lowshelf';
-                        bassFilter.frequency.value = 100;
-                        bassFilter.gain.value = 15;
-                        this.gainNode.connect(bassFilter);
-                        lastNode = bassFilter;
-                        this.eqNodes.push(bassFilter);
-                        break;
-                        
-                    case 'clear':
-                        // AI clarity with multiple filters
-                        const highPass = this.audioContext.createBiquadFilter();
-                        highPass.type = 'highpass';
-                        highPass.frequency.value = 100;
-                        this.gainNode.connect(highPass);
-                        
-                        const presenceBoost = this.audioContext.createBiquadFilter();
-                        presenceBoost.type = 'peaking';
-                        presenceBoost.frequency.value = 3000;
-                        presenceBoost.gain.value = 8;
-                        presenceBoost.Q.value = 1;
-                        highPass.connect(presenceBoost);
-                        
-                        lastNode = presenceBoost;
-                        this.eqNodes.push(highPass, presenceBoost);
-                        break;
-                        
-                    case 'live':
-                        // Live concert simulation
-                        this.createReverb();
-                        this.createDelay();
-                        this.gainNode.connect(this.reverb);
-                        this.reverb.connect(this.delay);
-                        lastNode = this.delay;
-                        break;
-                }
-                
-                // Connect to compressor and analyser
-                lastNode.connect(this.compressor);
-                this.compressor.connect(this.analyser);
-                this.analyser.connect(this.audioContext.destination);
-            }
-            
-            createReverb() {
-                if (!this.reverb && this.audioContext) {
-                    this.reverb = this.audioContext.createConvolver();
-                    // Create a simple impulse response for reverb
-                    const sampleRate = this.audioContext.sampleRate;
-                    const length = sampleRate * 2;
-                    const impulse = this.audioContext.createBuffer(2, length, sampleRate);
-                    const left = impulse.getChannelData(0);
-                    const right = impulse.getChannelData(1);
-                    
-                    for (let i = 0; i < length; i++) {
-                        left[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2);
-                        right[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2);
-                    }
-                    
-                    this.reverb.buffer = impulse;
-                }
-            }
-            
-            createDelay() {
-                if (!this.delay && this.audioContext) {
-                    this.delay = this.audioContext.createDelay();
-                    this.delay.delayTime.value = 0.3;
-                    
-                    const feedback = this.audioContext.createGain();
-                    feedback.gain.value = 0.5;
-                    
-                    this.delay.connect(feedback);
-                    feedback.connect(this.delay);
-                }
-            }
-            
-            applyEqualizer() {
-                if (!this.audioContext || !this.sourceNode) return;
-                
-                // This would connect actual EQ filters based on slider values
-                // In a real implementation, you would create biquad filters for each band
-                
-                // Update UI to show EQ is applied
-                const eqBtn = this.elements.eqToggle;
-                const hasEq = this.eqSettings.some(val => val !== 0);
-                
-                if (hasEq) {
-                    eqBtn.classList.add('active');
-                    eqBtn.innerHTML = '<i class="fas fa-sliders-h"></i>';
-                } else {
-                    eqBtn.classList.remove('active');
-                    eqBtn.innerHTML = '<i class="fas fa-sliders-h"></i>';
-                }
-            }
-            
-            applyDeviceOptimization() {
-                if (!this.audioContext || !this.sourceNode) return;
-                
-                // Reapply enhancement to include device optimization
-                this.applyAudioEnhancement();
-                
-                // Additional device-specific processing
-                switch (this.currentDevice) {
-                    case 'home':
-                        // Home theater - simulate surround
-                        this.elements.channels.textContent = '7.1.4';
-                        this.elements.latency.textContent = '15';
-                        break;
-                    case 'headphones':
-                        // Gaming headset - virtual surround
-                        this.elements.channels.textContent = 'Virtual 7.1';
-                        this.elements.latency.textContent = '8';
-                        break;
-                    case 'earphones':
-                        // True wireless - Bluetooth optimized
-                        this.elements.channels.textContent = 'Stereo';
-                        this.elements.latency.textContent = '25';
-                        break;
-                    default:
-                        this.elements.channels.textContent = 'Auto';
-                        this.elements.latency.textContent = '5';
-                }
-            }
-            
-            applyBitrateSettings() {
-                if (!this.currentMedia) return;
-                
-                // Simulate bitrate adjustment (in a real app, this would load different quality files)
-                let bitrate = this.files[this.currentIndex]?.bitrate || 1.28;
-                
-                switch (this.currentBitrate) {
-                    case 'low':
-                        bitrate = Math.round(bitrate * 0.3 * 10) / 10;
-                        this.elements.latency.textContent = '3';
-                        break;
-                    case 'high':
-                        bitrate = Math.round(bitrate * 1.2 * 10) / 10;
-                        this.elements.latency.textContent = '12';
-                        break;
-                    case 'highest':
-                        bitrate = Math.round(bitrate * 2 * 10) / 10;
-                        this.elements.latency.textContent = '25';
-                        break;
-                    default:
-                        this.elements.latency.textContent = '5';
-                }
-                
-                this.elements.bitrateDisplay.textContent = bitrate;
-            }
-            
-            cleanupAudioNodes() {
-                if (this.audioContext) {
-                    this.sourceNode?.disconnect();
-                    this.gainNode?.disconnect();
-                    this.compressor?.disconnect();
-                    this.analyser?.disconnect();
-                    this.reverb?.disconnect();
-                    this.delay?.disconnect();
-                    this.eqNodes.forEach(node => node.disconnect());
-                    this.eqNodes = [];
-                    this.reverb = null;
-                    this.delay = null;
-                    
-                    if (this.audioContext.state !== 'closed') {
-                        this.audioContext.close();
-                    }
-                }
-            }
-            
-            startVisualization() {
-                this.stopVisualization();
-                
-                // Initialize particles for visualization
-                this.particles = [];
-                const particleCount = 200;
-                for (let i = 0; i < particleCount; i++) {
-                    this.particles.push({
-                        x: Math.random() * this.canvas.width,
-                        y: Math.random() * this.canvas.height,
-                        size: Math.random() * 3 + 1,
-                        speed: Math.random() * 2 + 0.5,
-                        color: `rgba(${Math.floor(Math.random() * 155 + 100)}, ${Math.floor(Math.random() * 155 + 100)}, 241, 0.7)`
-                    });
-                }
-                
-                this.visualizationInterval = setInterval(() => {
-                    if (!this.analyser || !this.audioData) return;
-                    
-                    // Get frequency data
-                    this.analyser.getByteFrequencyData(this.audioData);
-                    
-                    // Draw visualization based on current mode
-                    this.drawVisualization();
-                    
-                }, 1000 / 60); // 60 FPS
-            }
-            
-            drawVisualization() {
-                const width = this.canvas.width;
-                const height = this.canvas.height;
-                
-                // Clear canvas with fade effect
-                this.ctx.fillStyle = 'rgba(10, 15, 28, 0.1)';
-                this.ctx.fillRect(0, 0, width, height);
-                
-                // Draw based on visualization mode
-                switch (this.currentVisualization) {
-                    case 'waves':
-                        this.drawWaves(width, height);
-                        break;
-                    case 'bars':
-                        this.drawBars(width, height);
-                        break;
-                    case 'particles':
-                        this.drawParticlesViz(width, height);
-                        break;
-                    case 'spectrum':
-                        this.drawSpectrum(width, height);
-                        break;
-                    case 'sphere':
-                        this.drawSphere(width, height);
-                        break;
-                    case 'neural':
-                        this.drawNeuralNetwork(width, height);
-                        break;
-                }
-            }
-            
-            drawWaves(width, height) {
-                this.ctx.beginPath();
-                this.ctx.lineWidth = 3;
-                
-                // Create gradient for wave
-                const gradient = this.ctx.createLinearGradient(0, 0, width, 0);
-                gradient.addColorStop(0, 'rgba(99, 102, 241, 0.8)');
-                gradient.addColorStop(0.5, 'rgba(139, 92, 246, 0.9)');
-                gradient.addColorStop(1, 'rgba(99, 102, 241, 0.8)');
-                
-                this.ctx.strokeStyle = gradient;
-                
-                const sliceWidth = width / 128;
-                let x = 0;
-                
-                for (let i = 0; i < 128; i++) {
-                    const dataIndex = Math.floor((i / 128) * this.audioData.length);
-                    const v = this.audioData[dataIndex] / 255;
-                    const y = (v * height) / 2 + height / 4;
-                    
-                    if (i === 0) {
-                        this.ctx.moveTo(x, y);
-                    } else {
-                        this.ctx.lineTo(x, y);
-                    }
-                    
-                    x += sliceWidth;
-                }
-                
-                this.ctx.stroke();
-                
-                // Draw a second wave for stereo effect
-                this.ctx.beginPath();
-                this.ctx.lineWidth = 2;
-                this.ctx.strokeStyle = 'rgba(16, 185, 129, 0.6)';
-                x = 0;
-                
-                for (let i = 0; i < 128; i++) {
-                    const dataIndex = Math.floor((i / 128) * this.audioData.length / 2);
-                    const v = this.audioData[dataIndex] / 255;
-                    const y = (v * height) / 2 + height * 0.75;
-                    
-                    if (i === 0) {
-                        this.ctx.moveTo(x, y);
-                    } else {
-                        this.ctx.lineTo(x, y);
-                    }
-                    
-                    x += sliceWidth;
-                }
-                
-                this.ctx.stroke();
-            }
-            
-            drawBars(width, height) {
-                const barCount = 96;
-                const barWidth = width / barCount;
-                let x = 0;
-                
-                for (let i = 0; i < barCount; i++) {
-                    const dataIndex = Math.floor((i / barCount) * this.audioData.length);
-                    const barHeight = (this.audioData[dataIndex] / 255) * height;
-                    
-                    // Create gradient for each bar
-                    const gradient = this.ctx.createLinearGradient(0, height - barHeight, 0, height);
-                    const hue = (i / barCount) * 360;
-                    gradient.addColorStop(0, `hsla(${hue}, 100%, 65%, 0.9)`);
-                    gradient.addColorStop(1, `hsla(${hue}, 100%, 45%, 0.3)`);
-                    
-                    this.ctx.fillStyle = gradient;
-                    
-                    // Draw bar with rounded corners
-                    const roundedBarWidth = barWidth - 2;
-                    const barY = height - barHeight;
-                    
-                    this.ctx.beginPath();
-                    this.ctx.roundRect(x, barY, roundedBarWidth, barHeight, 4);
-                    this.ctx.fill();
-                    
-                    x += barWidth;
-                }
-            }
-            
-            drawParticlesViz(width, height) {
-                // Update and draw particles
-                const centerX = width / 2;
-                const centerY = height / 2;
-                
-                for (let i = 0; i < this.particles.length; i++) {
-                    const particle = this.particles[i];
-                    const dataIndex = Math.floor((i / this.particles.length) * this.audioData.length);
-                    const audioValue = this.audioData[dataIndex] / 255;
-                    
-                    // Move particle outward based on audio
-                    const angle = (i / this.particles.length) * Math.PI * 2;
-                    const targetRadius = audioValue * Math.min(width, height) * 0.4;
-                    
-                    particle.x = centerX + Math.cos(angle) * targetRadius;
-                    particle.y = centerY + Math.sin(angle) * targetRadius;
-                    
-                    // Draw particle
-                    const particleSize = particle.size + audioValue * 10;
-                    this.ctx.beginPath();
-                    this.ctx.arc(particle.x, particle.y, particleSize, 0, Math.PI * 2);
-                    
-                    // Create radial gradient for particle
-                    const gradient = this.ctx.createRadialGradient(
-                        particle.x, particle.y, 0,
-                        particle.x, particle.y, particleSize
-                    );
-                    gradient.addColorStop(0, particle.color);
-                    gradient.addColorStop(1, 'rgba(139, 92, 246, 0.1)');
-                    
-                    this.ctx.fillStyle = gradient;
-                    this.ctx.fill();
-                    
-                    // Draw connection lines between nearby particles
-                    for (let j = i + 1; j < this.particles.length; j++) {
-                        const otherParticle = this.particles[j];
-                        const dx = particle.x - otherParticle.x;
-                        const dy = particle.y - otherParticle.y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (distance < 50) {
-                            this.ctx.beginPath();
-                            this.ctx.strokeStyle = `rgba(99, 102, 241, ${0.2 * (1 - distance/50)})`;
-                            this.ctx.lineWidth = 1;
-                            this.ctx.moveTo(particle.x, particle.y);
-                            this.ctx.lineTo(otherParticle.x, otherParticle.y);
-                            this.ctx.stroke();
-                        }
-                    }
-                }
-            }
-            
-            drawSpectrum(width, height) {
-                // Draw frequency spectrum with gradient fill
-                this.ctx.beginPath();
-                
-                for (let i = 0; i < this.audioData.length; i++) {
-                    const value = this.audioData[i];
-                    const percent = value / 255;
-                    const x = (i / this.audioData.length) * width;
-                    const y = height - (percent * height);
-                    
-                    if (i === 0) {
-                        this.ctx.moveTo(x, y);
-                    } else {
-                        this.ctx.lineTo(x, y);
-                    }
-                }
-                
-                this.ctx.strokeStyle = 'rgba(99, 102, 241, 0.8)';
-                this.ctx.lineWidth = 2;
-                this.ctx.stroke();
-                
-                // Fill under the curve
-                this.ctx.lineTo(width, height);
-                this.ctx.lineTo(0, height);
-                this.ctx.closePath();
-                
-                const gradient = this.ctx.createLinearGradient(0, 0, 0, height);
-                gradient.addColorStop(0, 'rgba(99, 102, 241, 0.4)');
-                gradient.addColorStop(1, 'rgba(16, 185, 129, 0.1)');
-                
-                this.ctx.fillStyle = gradient;
-                this.ctx.fill();
-                
-                // Draw frequency bands
-                const bands = [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
-                const maxFreq = 20000;
-                
-                bands.forEach(freq => {
-                    const x = (freq / maxFreq) * width;
-                    this.ctx.beginPath();
-                    this.ctx.moveTo(x, height);
-                    this.ctx.lineTo(x, height - 20);
-                    this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-                    this.ctx.lineWidth = 1;
-                    this.ctx.stroke();
-                });
-            }
-            
-            drawSphere(width, height) {
-                const centerX = width / 2;
-                const centerY = height / 2;
-                const maxRadius = Math.min(width, height) * 0.35;
-                
-                // Draw 3D sphere with audio-reactive surface
-                for (let i = 0; i < this.audioData.length; i += 3) {
-                    const value = this.audioData[i];
-                    const angle1 = (i / this.audioData.length) * Math.PI * 2;
-                    const angle2 = (i / this.audioData.length) * Math.PI;
-                    
-                    const radius = (value / 255) * maxRadius;
-                    
-                    // Calculate 3D position (simulated)
-                    const x = centerX + Math.cos(angle1) * radius * Math.cos(angle2);
-                    const y = centerY + Math.sin(angle1) * radius * Math.cos(angle2);
-                    const z = radius * Math.sin(angle2);
-                    
-                    // Create depth effect
-                    const depth = (z + maxRadius) / (2 * maxRadius);
-                    const size = 3 + (value / 255) * 15 * depth;
-                    
-                    // Draw sphere point with lighting effect
-                    const gradient = this.ctx.createRadialGradient(x, y, 0, x, y, size);
-                    const brightness = 50 + depth * 150;
-                    gradient.addColorStop(0, `rgba(${brightness}, ${brightness}, 255, 0.9)`);
-                    gradient.addColorStop(1, `rgba(0, 0, 100, 0.2)`);
-                    
-                    this.ctx.beginPath();
-                    this.ctx.arc(x, y, size, 0, Math.PI * 2);
-                    this.ctx.fillStyle = gradient;
-                    this.ctx.fill();
-                }
-                
-                // Draw connecting mesh
-                this.ctx.beginPath();
-                this.ctx.strokeStyle = 'rgba(99, 102, 241, 0.3)';
-                this.ctx.lineWidth = 0.5;
-                
-                for (let i = 0; i < this.audioData.length; i += 10) {
-                    const value = this.audioData[i];
-                    const angle1 = (i / this.audioData.length) * Math.PI * 2;
-                    const radius = (value / 255) * maxRadius;
-                    
-                    const x = centerX + Math.cos(angle1) * radius;
-                    const y = centerY + Math.sin(angle1) * radius;
-                    
-                    if (i === 0) {
-                        this.ctx.moveTo(x, y);
-                    } else {
-                        this.ctx.lineTo(x, y);
-                    }
-                }
-                
-                this.ctx.closePath();
-                this.ctx.stroke();
-            }
-            
-            drawNeuralNetwork(width, height) {
-                // Draw neural network visualization
-                const centerX = width / 2;
-                const centerY = height / 2;
-                const layerCount = 5;
-                const nodesPerLayer = 8;
-                
-                // Create layers
-                const layers = [];
-                for (let l = 0; l < layerCount; l++) {
-                    const layer = [];
-                    const layerX = (l + 1) * width / (layerCount + 1);
-                    
-                    for (let n = 0; n < nodesPerLayer; n++) {
-                        const nodeY = (n + 1) * height / (nodesPerLayer + 1);
-                        const audioIndex = Math.floor((l * nodesPerLayer + n) / (layerCount * nodesPerLayer) * this.audioData.length);
-                        const activation = this.audioData[audioIndex] / 255;
-                        
-                        layer.push({
-                            x: layerX,
-                            y: nodeY,
-                            activation: activation,
-                            size: 5 + activation * 15
-                        });
-                    }
-                    layers.push(layer);
-                }
-                
-                // Draw connections between layers
-                for (let l = 0; l < layerCount - 1; l++) {
-                    for (let n1 = 0; n1 < layers[l].length; n1++) {
-                        for (let n2 = 0; n2 < layers[l + 1].length; n2++) {
-                            const node1 = layers[l][n1];
-                            const node2 = layers[l + 1][n2];
-                            
-                            const strength = (node1.activation + node2.activation) / 2;
-                            
-                            if (strength > 0.2) {
-                                this.ctx.beginPath();
-                                this.ctx.moveTo(node1.x, node1.y);
-                                this.ctx.lineTo(node2.x, node2.y);
-                                this.ctx.strokeStyle = `rgba(99, 102, 241, ${strength * 0.5})`;
-                                this.ctx.lineWidth = strength * 3;
-                                this.ctx.stroke();
-                            }
-                        }
-                    }
-                }
-                
-                // Draw nodes
-                layers.forEach(layer => {
-                    layer.forEach(node => {
-                        const gradient = this.ctx.createRadialGradient(
-                            node.x, node.y, 0,
-                            node.x, node.y, node.size
-                        );
-                        gradient.addColorStop(0, `rgba(99, 102, 241, ${node.activation})`);
-                        gradient.addColorStop(1, `rgba(16, 185, 129, ${node.activation * 0.3})`);
-                        
-                        this.ctx.beginPath();
-                        this.ctx.arc(node.x, node.y, node.size, 0, Math.PI * 2);
-                        this.ctx.fillStyle = gradient;
-                        this.ctx.fill();
-                        
-                        // Draw node glow
-                        this.ctx.beginPath();
-                        this.ctx.arc(node.x, node.y, node.size + 3, 0, Math.PI * 2);
-                        this.ctx.strokeStyle = `rgba(99, 102, 241, ${node.activation * 0.3})`;
-                        this.ctx.lineWidth = 2;
-                        this.ctx.stroke();
-                    });
-                });
-            }
-            
-            stopVisualization() {
-                if (this.visualizationInterval) {
-                    clearInterval(this.visualizationInterval);
-                    this.visualizationInterval = null;
-                }
-                
-                // Clear canvas
-                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-            }
-            
-            // NEW FEATURES IMPLEMENTATION
-            
-            togglePlayback() {
-                if (!this.currentMedia) {
-                    if (this.files.length > 0) {
-                        this.loadFile(0);
-                        this.play();
-                    }
-                    return;
-                }
-                
-                if (this.isPlaying) {
-                    this.pause();
-                } else {
-                    this.play();
-                }
-            }
-            
-            play() {
-                if (!this.currentMedia) return;
-                
-                // Resume audio context if needed
-                if (this.audioContext && this.audioContext.state === 'suspended') {
-                    this.audioContext.resume();
-                }
-                
-                if (this.currentMedia instanceof HTMLAudioElement || 
-                    this.currentMedia instanceof HTMLVideoElement) {
-                    this.currentMedia.play()
-                        .then(() => {
-                            this.isPlaying = true;
-                            this.elements.playIcon.className = 'fas fa-pause';
-                            
-                            // Start visualization for audio
-                            if (this.files[this.currentIndex]?.type === 'audio') {
-                                this.startVisualization();
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Playback error:', error);
-                            this.showNotification('Error playing media. The file might be corrupted or codec not supported.', 'error');
-                        });
-                }
-            }
-            
-            pause() {
-                if (!this.currentMedia) return;
-                
-                if (this.currentMedia instanceof HTMLAudioElement || 
-                    this.currentMedia instanceof HTMLVideoElement) {
-                    this.currentMedia.pause();
-                    this.isPlaying = false;
-                    this.elements.playIcon.className = 'fas fa-play';
-                    
-                    // Stop visualization
-                    this.stopVisualization();
-                }
-            }
-            
-            previous() {
-                if (this.files.length === 0) return;
-                
-                let newIndex;
-                if (this.isShuffle) {
-                    newIndex = Math.floor(Math.random() * this.files.length);
-                    while (newIndex === this.currentIndex && this.files.length > 1) {
-                        newIndex = Math.floor(Math.random() * this.files.length);
-                    }
-                } else {
-                    newIndex = this.currentIndex - 1;
-                    if (newIndex < 0) newIndex = this.files.length - 1;
-                }
-                
-                this.loadFile(newIndex);
-                
-                if (this.isPlaying) {
-                    setTimeout(() => this.play(), 100);
-                }
-            }
-            
-            next() {
-                if (this.files.length === 0) return;
-                
-                let newIndex;
-                if (this.isShuffle) {
-                    newIndex = Math.floor(Math.random() * this.files.length);
-                    while (newIndex === this.currentIndex && this.files.length > 1) {
-                        newIndex = Math.floor(Math.random() * this.files.length);
-                    }
-                } else {
-                    newIndex = this.currentIndex + 1;
-                    if (newIndex >= this.files.length) newIndex = 0;
-                }
-                
-                this.loadFile(newIndex);
-                
-                if (this.isPlaying) {
-                    setTimeout(() => this.play(), 100);
-                }
-            }
-            
-            rewind(seconds) {
-                if (!this.currentMedia || !(this.currentMedia instanceof HTMLMediaElement)) return;
-                
-                this.currentMedia.currentTime = Math.max(0, this.currentMedia.currentTime - seconds);
-                this.showNotification(`Rewound ${seconds} seconds`);
-            }
-            
-            forward(seconds) {
-                if (!this.currentMedia || !(this.currentMedia instanceof HTMLMediaElement)) return;
-                
-                this.currentMedia.currentTime = Math.min(
-                    this.currentMedia.duration, 
-                    this.currentMedia.currentTime + seconds
-                );
-                this.showNotification(`Forwarded ${seconds} seconds`);
-            }
-            
-            toggleShuffle() {
-                this.isShuffle = !this.isShuffle;
-                const btn = this.elements.shuffleBtn;
-                
-                if (this.isShuffle) {
-                    btn.classList.add('active');
-                    btn.style.color = 'var(--primary)';
-                    this.showNotification('Shuffle enabled');
-                } else {
-                    btn.classList.remove('active');
-                    btn.style.color = '';
-                    this.showNotification('Shuffle disabled');
-                }
-            }
-            
-            toggleRepeat() {
-                this.isRepeat = !this.isRepeat;
-                const btn = this.elements.repeatBtn;
-                
-                if (this.isRepeat) {
-                    btn.classList.add('active');
-                    btn.style.color = 'var(--primary)';
-                    this.showNotification('Repeat enabled');
-                } else {
-                    btn.classList.remove('active');
-                    btn.style.color = '';
-                    this.showNotification('Repeat disabled');
-                }
-            }
-            
-            updateProgress(media) {
-                const current = media.currentTime;
-                const duration = media.duration;
-                
-                if (isNaN(duration)) return;
-                
-                const progress = (current / duration) * 100;
-                this.elements.progress.style.width = `${progress}%`;
-                this.elements.currentTime.textContent = this.formatTime(current);
-            }
-            
-            seek(event) {
-                if (!this.currentMedia || !(this.currentMedia instanceof HTMLMediaElement)) return;
-                
-                const rect = this.elements.progressBar.getBoundingClientRect();
-                const x = event.clientX - rect.left;
-                const width = rect.width;
-                const seekTime = (x / width) * this.currentMedia.duration;
-                
-                this.currentMedia.currentTime = seekTime;
-            }
-            
-            setVolume(value) {
-                this.volume = value / 100;
-                this.elements.volumePercent.textContent = `${value}%`;
-                
-                if (this.currentMedia instanceof HTMLMediaElement) {
-                    this.currentMedia.volume = this.volume;
-                }
-                
-                if (this.gainNode) {
-                    this.gainNode.gain.value = this.volume;
-                }
-            }
-            
-            adjustVolume(delta) {
-                const newVolume = Math.max(0, Math.min(1, this.volume + delta));
-                this.setVolume(newVolume * 100);
-            }
-            
-            toggleMute() {
-                if (this.currentMedia instanceof HTMLMediaElement) {
-                    this.currentMedia.muted = !this.currentMedia.muted;
-                    this.showNotification(this.currentMedia.muted ? 'Muted' : 'Unmuted');
-                }
-            }
-            
-            toggleFullscreen() {
-                if (!this.isFullscreen) {
-                    document.documentElement.requestFullscreen().catch(err => {
-                        console.error('Fullscreen error:', err);
-                        this.showNotification('Fullscreen not supported', 'error');
-                    });
-                } else {
-                    document.exitFullscreen();
-                }
-            }
-            
-            togglePictureInPicture() {
-                if (this.currentMedia instanceof HTMLVideoElement) {
-                    if (document.pictureInPictureElement) {
-                        document.exitPictureInPicture().catch(err => {
-                            console.error('PiP error:', err);
-                            this.showNotification('Picture-in-Picture not supported', 'error');
-                        });
-                    } else if (document.pictureInPictureEnabled) {
-                        this.currentMedia.requestPictureInPicture().catch(err => {
-                            console.error('PiP error:', err);
-                            this.showNotification('Picture-in-Picture not supported', 'error');
-                        });
-                    } else {
-                        this.showNotification('Picture-in-Picture not supported by your browser', 'error');
-                    }
-                } else {
-                    this.showNotification('Picture-in-Picture only available for videos', 'warning');
-                }
-            }
-            
-            toggleEqualizer() {
-                this.isEqOpen = !this.isEqOpen;
-                this.elements.equalizerPanel.style.display = this.isEqOpen ? 'block' : 'none';
-            }
-            
-            cyclePlaybackSpeed() {
-                const speeds = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
-                const currentIndex = speeds.indexOf(this.playbackSpeed);
-                const nextIndex = (currentIndex + 1) % speeds.length;
-                
-                this.playbackSpeed = speeds[nextIndex];
-                
-                if (this.currentMedia instanceof HTMLMediaElement) {
-                    this.currentMedia.playbackRate = this.playbackSpeed;
-                }
-                
-                this.showNotification(`Playback speed: ${this.playbackSpeed}x`);
-            }
-            
-            setSleepTimer() {
-                const minutes = prompt('Enter sleep timer duration in minutes (0 to cancel):', '30');
-                
-                if (minutes === null) return;
-                
-                const mins = parseInt(minutes);
-                
-                if (isNaN(mins) || mins < 0) {
-                    this.showNotification('Invalid duration', 'error');
-                    return;
-                }
-                
-                if (mins === 0) {
-                    if (this.sleepTimer) {
-                        clearTimeout(this.sleepTimer);
-                        this.sleepTimer = null;
-                    }
-                    this.showNotification('Sleep timer cancelled');
-                    return;
-                }
-                
-                if (this.sleepTimer) {
-                    clearTimeout(this.sleepTimer);
-                }
-                
-                this.sleepTimer = setTimeout(() => {
-                    this.pause();
-                    this.showNotification(`Sleep timer: Playback stopped after ${mins} minutes`);
-                    this.sleepTimer = null;
-                }, mins * 60 * 1000);
-                
-                this.showNotification(`Sleep timer set for ${mins} minutes`);
-            }
-            
-            toggleTheme() {
-                this.theme = this.theme === 'dark' ? 'light' : 'dark';
-                
-                if (this.theme === 'light') {
-                    document.documentElement.style.setProperty('--dark', '#f8fafc');
-                    document.documentElement.style.setProperty('--dark-light', '#e2e8f0');
-                    document.documentElement.style.setProperty('--darker', '#f1f5f9');
-                    document.documentElement.style.setProperty('--light', '#0f172a');
-                    document.documentElement.style.setProperty('--gray', '#475569');
-                    document.documentElement.style.setProperty('--gray-light', '#1e293b');
-                    document.documentElement.style.setProperty('--glass', 'rgba(255, 255, 255, 0.8)');
-                    document.documentElement.style.setProperty('--glass-border', 'rgba(0, 0, 0, 0.1)');
-                } else {
-                    document.documentElement.style.setProperty('--dark', '#0f172a');
-                    document.documentElement.style.setProperty('--dark-light', '#1e293b');
-                    document.documentElement.style.setProperty('--darker', '#0a0f1c');
-                    document.documentElement.style.setProperty('--light', '#f8fafc');
-                    document.documentElement.style.setProperty('--gray', '#94a3b8');
-                    document.documentElement.style.setProperty('--gray-light', '#e2e8f0');
-                    document.documentElement.style.setProperty('--glass', 'rgba(255, 255, 255, 0.05)');
-                    document.documentElement.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.1)');
-                }
-                
-                this.showNotification(`Switched to ${this.theme} theme`);
-            }
-            
-            connectToStream() {
-                const url = this.elements.streamUrl.value.trim();
-                
-                if (!url) {
-                    this.showNotification('Please enter a stream URL', 'warning');
-                    return;
-                }
-                
-                this.liveStreamUrl = url;
-                this.isStreaming = true;
-                
-                // Simulate stream connection
-                this.showNotification(`Connecting to stream: ${url}`, 'success');
-                
-                // In a real implementation, you would connect to the stream using HLS.js or similar
-                setTimeout(() => {
-                    this.showNotification('Stream connected successfully!', 'success');
-                }, 1500);
-            }
-            
-            updateFullscreenButton() {
-                const icon = this.elements.fullscreenBtn.querySelector('i');
-                icon.className = this.isFullscreen ? 'fas fa-compress' : 'fas fa-expand';
-            }
-            
-            setBitrate(bitrate) {
-                this.currentBitrate = bitrate;
-                
-                // Update UI
-                this.elements.bitrateButtons.forEach(btn => {
-                    btn.classList.toggle('active', btn.dataset.bitrate === bitrate);
-                });
-                
-                // Apply settings
-                this.applyBitrateSettings();
-                
-                this.showNotification(`Quality set to: ${bitrate}`);
-            }
-            
-            setEnhancement(enhancement) {
-                this.currentEnhancement = enhancement;
-                
-                // Update UI
-                this.elements.enhancementButtons.forEach(btn => {
-                    btn.classList.toggle('active', btn.dataset.enhancement === enhancement);
-                });
-                
-                // Show/hide AI indicator
-                this.elements.aiIndicator.style.display = enhancement !== 'none' ? 'flex' : 'none';
-                
-                // Apply enhancement
-                this.applyAudioEnhancement();
-                
-                this.showNotification(`Audio enhancement: ${enhancement}`);
-            }
-            
-            setDevice(device) {
-                this.currentDevice = device;
-                
-                // Update UI
-                this.elements.deviceButtons.forEach(btn => {
-                    btn.classList.toggle('active', btn.dataset.device === device);
-                });
-                
-                // Apply optimization
-                this.applyDeviceOptimization();
-                
-                this.showNotification(`Device optimized for: ${device}`);
-            }
-            
-            setVisualization(viz) {
-                this.currentVisualization = viz;
-                
-                // Update UI
-                this.elements.vizButtons.forEach(btn => {
-                    btn.classList.toggle('active', btn.dataset.viz === viz);
-                });
-                
-                this.showNotification(`Visualization: ${viz}`);
-            }
-            
-            updateAudioStats() {
-                // Update sample rate display
-                if (this.audioContext) {
-                    this.elements.sampleRate.textContent = (this.audioContext.sampleRate / 1000).toFixed(0);
-                }
-            }
-            
-            showNotification(message, type = 'info') {
-                // Create notification element
-                const notification = document.createElement('div');
-                notification.className = 'notification';
-                notification.textContent = message;
-                
-                // Style based on type
-                const colors = {
-                    info: 'var(--primary)',
-                    success: 'var(--success)',
-                    warning: 'var(--warning)',
-                    error: 'var(--danger)'
-                };
-                
-                notification.style.cssText = `
-                    position: fixed;
-                    top: 20px;
-                    right: 20px;
-                    background: ${colors[type]};
-                    color: white;
-                    padding: 12px 20px;
-                    border-radius: 8px;
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-                    z-index: 1000;
-                    font-weight: 500;
-                    transform: translateX(150%);
-                    transition: transform 0.3s ease;
-                `;
-                
-                document.body.appendChild(notification);
-                
-                // Animate in
-                setTimeout(() => {
-                    notification.style.transform = 'translateX(0)';
-                }, 10);
-                
-                // Remove after 3 seconds
-                setTimeout(() => {
-                    notification.style.transform = 'translateX(150%)';
-                    setTimeout(() => {
-                        document.body.removeChild(notification);
-                    }, 300);
-                }, 3000);
-            }
-            
-            formatFileSize(bytes) {
-                if (bytes < 1024) return bytes + ' B';
-                if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
-                if (bytes < 1073741824) return (bytes / 1048576).toFixed(1) + ' MB';
-                return (bytes / 1073741824).toFixed(1) + ' GB';
-            }
-            
-            formatTime(seconds) {
-                if (isNaN(seconds)) return '0:00';
-                
-                const hours = Math.floor(seconds / 3600);
-                const mins = Math.floor((seconds % 3600) / 60);
-                const secs = Math.floor(seconds % 60);
-                
-                if (hours > 0) {
-                    return `${hours}:${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
-                }
-                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-            }
-        }
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+class UltimateMediaEngine {
+    constructor() {
+        this.files = []; 
+        this.currentIndex = -1; 
+        this.isPlaying = false; 
+        this.volume = 1.0; 
+        this.panValue = 0; 
+        this.dspMode = 'flat'; 
+        this.videoQuality = '1080p'; 
+        this.vizMode = 'fluid';
         
-        // Initialize player
-        document.addEventListener('DOMContentLoaded', () => {
-            window.player = new AdvancedProMediaPlayer();
+        // Removed crossOrigin="anonymous" to prevent CORS blocks in online editors
+        this.audioElement = new Audio(); 
+        this.videoElement = document.getElementById('media-video');
+        this.imageElement = document.getElementById('media-image');
+        this.activeMedia = this.audioElement; 
+
+        this.audioCtx = null; 
+        this.sourceNode = null; 
+        this.videoSourceNode = null;
+        this.masterGain = null; 
+        this.limiterNode = null; 
+        this.pannerNode = null; 
+        this.analyser = null;
+        this.effectNodes = []; 
+
+        this.canvas = document.getElementById('visualizer-canvas');
+        this.ctx = this.canvas?.getContext('2d');
+        this.animFrameId = null;
+        
+        this.initDOM();
+        this.resizeCanvas(); 
+        window.addEventListener('resize', () => this.resizeCanvas());
+        this.bindEvents();
+    }
+
+    initDOM() {
+        // Safe DOM selection using optional chaining where needed
+        this.dom = {
+            uploadZone: document.getElementById('upload-zone'), 
+            fileInput: document.getElementById('file-input'), 
+            fileList: document.getElementById('file-list'),
+            title: document.getElementById('track-title'), 
+            meta: document.getElementById('track-meta'),
+            playBtn: document.getElementById('btn-play'), 
+            playIcon: document.getElementById('play-icon'),
+            prevBtn: document.getElementById('btn-prev'), 
+            nextBtn: document.getElementById('btn-next'),
+            shuffleBtn: document.getElementById('btn-shuffle'),
+            repeatBtn: document.getElementById('btn-repeat'),
+            progTrack: document.getElementById('progress-track'), 
+            progFill: document.getElementById('progress-fill'),
+            timeCur: document.getElementById('time-current'), 
+            timeTot: document.getElementById('time-total'),
+            volSlider: document.getElementById('volume-slider'), 
+            panSlider: document.getElementById('pan-slider'),
+            dspBtns: document.querySelectorAll('.option-btn[data-dsp]'),
+            qBtns: document.querySelectorAll('.q-btn'),
+            vizBtns: document.querySelectorAll('.viz-tab'), 
+            fullBtn: document.getElementById('btn-fullscreen')
+        };
+    }
+
+    bindEvents() {
+        // Upload Handlers
+        this.dom.uploadZone?.addEventListener('click', () => this.dom.fileInput?.click());
+        this.dom.uploadZone?.addEventListener('dragover', (e) => { e.preventDefault(); this.dom.uploadZone.classList.add('dragover'); });
+        this.dom.uploadZone?.addEventListener('dragleave', () => this.dom.uploadZone.classList.remove('dragover'));
+        this.dom.uploadZone?.addEventListener('drop', (e) => { e.preventDefault(); this.dom.uploadZone.classList.remove('dragover'); this.handleFiles(e.dataTransfer.files); });
+        this.dom.fileInput?.addEventListener('change', (e) => this.handleFiles(e.target.files));
+
+        // Playback Controls
+        this.dom.playBtn?.addEventListener('click', () => this.togglePlay());
+        this.dom.prevBtn?.addEventListener('click', () => this.playPrev());
+        this.dom.nextBtn?.addEventListener('click', () => this.playNext());
+        
+        // Shuffle and Repeat toggles
+        this.dom.shuffleBtn?.addEventListener('click', (e) => e.currentTarget.classList.toggle('active'));
+        this.dom.repeatBtn?.addEventListener('click', (e) => e.currentTarget.classList.toggle('active'));
+
+        // Media Events
+        this.audioElement.addEventListener('timeupdate', () => this.updateProgress());
+        this.videoElement?.addEventListener('timeupdate', () => this.updateProgress());
+        this.audioElement.addEventListener('ended', () => this.playNext());
+        this.videoElement?.addEventListener('ended', () => this.playNext());
+        
+        // Sliders
+        this.dom.progTrack?.addEventListener('click', (e) => this.seek(e));
+        this.dom.volSlider?.addEventListener('input', (e) => this.setVolume(e.target.value / 100));
+        this.dom.panSlider?.addEventListener('input', (e) => this.setPan(e.target.value / 100));
+
+        // Video Quality Switcher
+        this.dom.qBtns?.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                this.dom.qBtns.forEach(b => b.classList.remove('active', 'active-4k'));
+                const q = e.currentTarget.dataset.q;
+                if(q === '4k') e.currentTarget.classList.add('active-4k');
+                else e.currentTarget.classList.add('active');
+                this.setVideoQuality(q);
+            });
         });
-    </script>
+
+        // Audio DSP Switcher
+        this.dom.dspBtns?.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                this.dom.dspBtns.forEach(b => b.classList.remove('active', 'apple-active', 'alac-active', 'cinema-active', 'cam-active'));
+                const mode = e.currentTarget.dataset.dsp;
+                if(mode === 'cam_fix') e.currentTarget.classList.add('cam-active');
+                else if(mode === 'movie') e.currentTarget.classList.add('cinema-active');
+                else if(mode === 'alac') e.currentTarget.classList.add('alac-active');
+                else e.currentTarget.classList.add('active');
+                this.setDSP(mode);
+            });
+        });
+
+        // Visualizer Tabs
+        this.dom.vizBtns?.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                this.dom.vizBtns.forEach(b => b.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                this.vizMode = e.currentTarget.dataset.viz;
+                if(this.vizMode === 'off' && this.ctx && this.canvas) {
+                    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                }
+            });
+        });
+
+        // Fullscreen
+        this.dom.fullBtn?.addEventListener('click', () => {
+            const el = document.getElementById('display-container');
+            if (!document.fullscreenElement) el?.requestFullscreen().catch(()=>{}); 
+            else document.exitFullscreen();
+        });
+    }
+
+    handleFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        for(let i=0; i < fileList.length; i++) {
+            const f = fileList[i];
+            const type = f.type.startsWith('video') ? 'video' : (f.type.startsWith('image') ? 'image' : 'audio');
+            this.files.push({ name: f.name, url: URL.createObjectURL(f), type: type, size: (f.size / (1024*1024)).toFixed(1) + ' MB' });
+        }
+        this.renderFileList();
+        if(this.currentIndex === -1) this.loadMedia(0);
+    }
+
+    renderFileList() {
+        if(!this.dom.fileList) return;
+        this.dom.fileList.innerHTML = '';
+        this.files.forEach((f, idx) => {
+            const div = document.createElement('div');
+            div.className = `file-item ${idx === this.currentIndex ? 'active' : ''}`;
+            const icon = f.type === 'video' ? 'movie' : (f.type === 'image' ? 'image' : 'audio_file');
+            div.innerHTML = `<div class="file-icon"><span class="material-symbols-rounded">${icon}</span></div><div class="file-details"><span class="file-name">${f.name}</span><span class="file-meta">${f.type.toUpperCase()} • ${f.size}</span></div>`;
+            div.addEventListener('click', () => { this.loadMedia(idx); this.play(); });
+            this.dom.fileList.appendChild(div);
+        });
+    }
+
+    setVideoQuality(quality) {
+        this.videoQuality = quality;
+        if(!this.videoElement) return;
+        let cssFilter = '';
+        switch(quality) {
+            case '480p': cssFilter = 'blur(0.8px) contrast(0.9) saturate(0.9)'; break;
+            case '720p': cssFilter = 'blur(0.2px) contrast(0.95)'; break;
+            case '1080p': cssFilter = 'contrast(1.0) saturate(1.0)'; break;
+            case '2k': cssFilter = 'contrast(1.1) saturate(1.15) brightness(1.05)'; break;
+            case '4k': cssFilter = 'contrast(1.2) saturate(1.25) brightness(1.1) drop-shadow(0px 0px 1px rgba(255,255,255,0.2))'; break;
+        }
+        this.videoElement.style.filter = cssFilter;
+    }
+
+    loadMedia(index) {
+        if(index < 0 || index >= this.files.length) return;
+        this.pause(); 
+        this.currentIndex = index; 
+        const file = this.files[index];
+        
+        this.canvas?.classList.add('hidden'); 
+        this.videoElement?.classList.add('hidden'); 
+        this.imageElement?.classList.add('hidden');
+        
+        if(this.dom.title) this.dom.title.textContent = file.name; 
+        if(this.dom.meta) this.dom.meta.textContent = `${file.type.toUpperCase()} • ${file.size}`;
+        
+        if(!this.audioCtx && file.type !== 'image') this.initAudioEngine();
+
+        if (file.type === 'video') {
+            this.activeMedia = this.videoElement; 
+            if(this.videoElement) {
+                this.videoElement.src = file.url;
+                this.videoElement.classList.remove('hidden'); 
+            }
+            this.canvas?.classList.remove('hidden');
+            document.querySelector('.viz-tab[data-viz="off"]')?.click();
+            this.setVideoQuality(this.videoQuality);
+        } else if (file.type === 'image') {
+            this.activeMedia = null; 
+            if(this.imageElement) {
+                this.imageElement.src = file.url;
+                this.imageElement.classList.remove('hidden');
+            }
+        } else {
+            this.activeMedia = this.audioElement; 
+            this.audioElement.src = file.url;
+            this.canvas?.classList.remove('hidden');
+            document.querySelector('.viz-tab[data-viz="fluid"]')?.click();
+        }
+
+        document.querySelectorAll('.file-item').forEach((el, i) => { el.classList.toggle('active', i === index); });
+        
+        if(file.type !== 'image') this.buildDSPChain();
+    }
+
+    initAudioEngine() {
+        try {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            this.audioCtx = new AudioContext();
+
+            this.masterGain = this.audioCtx.createGain(); 
+            this.masterGain.gain.value = this.volume;
+            
+            this.pannerNode = this.audioCtx.createStereoPanner(); 
+            this.pannerNode.pan.value = this.panValue;
+            
+            this.analyser = this.audioCtx.createAnalyser(); 
+            this.analyser.fftSize = 4096; 
+            this.analyser.smoothingTimeConstant = 0.85;
+
+            this.limiterNode = this.audioCtx.createDynamicsCompressor();
+            this.limiterNode.connect(this.pannerNode);
+            this.pannerNode.connect(this.masterGain);
+            this.masterGain.connect(this.analyser);
+            this.analyser.connect(this.audioCtx.destination);
+
+            this.sourceNode = this.audioCtx.createMediaElementSource(this.audioElement);
+            try { 
+                if(this.videoElement) this.videoSourceNode = this.audioCtx.createMediaElementSource(this.videoElement); 
+            } catch(e){}
+
+            this.startVisualizer();
+        } catch(e) {
+            console.error("Audio Context Initialization Failed:", e);
+        }
+    }
+
+    setDSP(mode) {
+        this.dspMode = mode;
+        this.buildDSPChain();
+    }
+
+    buildDSPChain() {
+        if(!this.audioCtx) return;
+
+        try {
+            if(this.sourceNode) this.sourceNode.disconnect();
+            if(this.videoSourceNode) this.videoSourceNode.disconnect();
+            this.effectNodes.forEach(node => node.disconnect());
+        } catch(e) {}
+        
+        this.effectNodes = [];
+
+        let currentInput = (this.activeMedia === this.videoElement && this.videoSourceNode) ? this.videoSourceNode : this.sourceNode;
+        if(!currentInput) return;
+        
+        let lastNode = currentInput;
+
+        const addBiquad = (type, freq, gain, q = 1) => {
+            const eq = this.audioCtx.createBiquadFilter();
+            eq.type = type; eq.frequency.value = freq; eq.gain.value = gain; eq.Q.value = q;
+            lastNode.connect(eq); lastNode = eq; this.effectNodes.push(eq);
+        };
+
+        this.limiterNode.threshold.value = -1.0;
+        this.limiterNode.knee.value = 0.0;
+        this.limiterNode.ratio.value = 20.0; 
+        this.limiterNode.attack.value = 0.001; 
+        this.limiterNode.release.value = 0.1;
+
+        switch(this.dspMode) {
+            case 'cam_fix':
+                addBiquad('highpass', 100, 0); 
+                addBiquad('peaking', 400, -8.0, 1.5);
+                addBiquad('peaking', 2500, 10.0, 0.8);
+                addBiquad('highshelf', 8000, -6.0);
+                this.limiterNode.threshold.value = -18.0; 
+                this.limiterNode.ratio.value = 12.0;      
+                this.limiterNode.attack.value = 0.005;    
+                this.limiterNode.release.value = 0.25;    
+                break;
+            case 'movie':
+                addBiquad('lowshelf', 60, 8.0);
+                addBiquad('peaking', 3000, 4.0, 1.0);
+                addBiquad('highshelf', 10000, 3.0);
+                this.limiterNode.threshold.value = -5.0; 
+                this.limiterNode.ratio.value = 3.0;
+                break;
+            case 'music':
+                addBiquad('lowshelf', 80, 5.0);       
+                addBiquad('peaking', 500, -3.0, 1.0); 
+                addBiquad('highshelf', 8000, 5.0);    
+                this.limiterNode.threshold.value = -2.0; 
+                this.limiterNode.ratio.value = 4.0;
+                break;
+            case 'alac':
+                const split = this.audioCtx.createChannelSplitter(2);
+                const merge = this.audioCtx.createChannelMerger(2);
+                const del = this.audioCtx.createDelay(); del.delayTime.value = 0.002; 
+                addBiquad('lowshelf', 40, 4.0); 
+                addBiquad('highshelf', 12000, 3.0); 
+                lastNode.connect(split);
+                split.connect(merge, 0, 0); split.connect(del, 1); del.connect(merge, 0, 1); 
+                lastNode = merge; this.effectNodes.push(split, merge, del);
+                this.limiterNode.threshold.value = -0.5;
+                break;
+            case 'flat':
+            default:
+                this.limiterNode.threshold.value = -0.1; 
+                break;
+        }
+
+        lastNode.connect(this.limiterNode); 
+    }
+
+    togglePlay() {
+        if(!this.activeMedia) return;
+        if(this.audioCtx && this.audioCtx.state === 'suspended') this.audioCtx.resume();
+        if(this.isPlaying) this.pause(); else this.play();
+    }
+
+    play() {
+        if(!this.activeMedia) return;
+        this.activeMedia.play().then(() => { 
+            this.isPlaying = true; 
+            if(this.dom.playIcon) this.dom.playIcon.textContent = 'pause'; 
+        }).catch(e => console.error(e));
+    }
+
+    pause() { 
+        if(!this.activeMedia) return; 
+        this.activeMedia.pause(); 
+        this.isPlaying = false; 
+        if(this.dom.playIcon) this.dom.playIcon.textContent = 'play_arrow'; 
+    }
+    
+    playNext() { 
+        let nxt = this.currentIndex + 1; 
+        if(nxt >= this.files.length) nxt = 0; 
+        if(this.files.length > 0) { this.loadMedia(nxt); this.play(); } 
+    }
+    
+    playPrev() { 
+        let prv = this.currentIndex - 1; 
+        if(prv < 0) prv = this.files.length - 1; 
+        if(this.files.length > 0) { this.loadMedia(prv); this.play(); } 
+    }
+    
+    setVolume(val) { 
+        this.volume = val; 
+        if(this.masterGain) this.masterGain.gain.value = val; 
+    }
+    
+    setPan(val) { 
+        this.panValue = val; 
+        if(this.pannerNode) this.pannerNode.pan.value = val; 
+    }
+    
+    seek(e) { 
+        if(!this.activeMedia || !this.dom.progTrack) return; 
+        const rect = this.dom.progTrack.getBoundingClientRect(); 
+        const percent = (e.clientX - rect.left) / rect.width; 
+        this.activeMedia.currentTime = percent * this.activeMedia.duration; 
+    }
+    
+    updateProgress() {
+        if(!this.activeMedia || isNaN(this.activeMedia.duration)) return;
+        const cur = this.activeMedia.currentTime; const tot = this.activeMedia.duration;
+        if(this.dom.progFill) this.dom.progFill.style.width = `${(cur / tot) * 100}%`;
+        if(this.dom.timeCur) this.dom.timeCur.textContent = this.formatTime(cur); 
+        if(this.dom.timeTot) this.dom.timeTot.textContent = this.formatTime(tot);
+    }
+    
+    formatTime(sec) { 
+        const m = Math.floor(sec / 60); const s = Math.floor(sec % 60); 
+        return `${m}:${s < 10 ? '0' : ''}${s}`; 
+    }
+
+    resizeCanvas() { 
+        const cont = document.getElementById('display-container'); 
+        if(cont && this.canvas) {
+            this.canvas.width = cont.clientWidth; 
+            this.canvas.height = cont.clientHeight; 
+        }
+    }
+
+    startVisualizer() {
+        if(!this.analyser) return;
+        const bufferLength = this.analyser.frequencyBinCount; 
+        const dataArray = new Uint8Array(bufferLength);
+        
+        const draw = () => {
+            this.animFrameId = requestAnimationFrame(draw);
+            if(this.vizMode === 'off' || !this.ctx || !this.canvas) return;
+            if(!this.isPlaying && this.activeMedia) return;
+            
+            this.analyser.getByteFrequencyData(dataArray);
+            const w = this.canvas.width; const h = this.canvas.height; const ctx = this.ctx;
+            ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(0, 0, w, h);
+
+            if(this.vizMode === 'fluid') this.drawFluid(ctx, w, h, dataArray, bufferLength);
+            else if(this.vizMode === 'bars') this.drawBars(ctx, w, h, dataArray, bufferLength);
+        };
+        draw();
+    }
+
+    drawBars(ctx, w, h, data, len) {
+        const barCount = 128; const barW = (w / barCount) - 1; let x = 0;
+        for(let i = 0; i < barCount; i++) {
+            const dataIdx = Math.floor(i * (len / 4 / barCount)); const val = data[dataIdx] / 255; const barH = val * h * 0.8;
+            const gradient = ctx.createLinearGradient(0, h, 0, h - barH);
+            gradient.addColorStop(0, '#00A1DF'); gradient.addColorStop(1, '#D0BCFF');
+            ctx.fillStyle = gradient; ctx.shadowBlur = 10; ctx.shadowColor = '#00A1DF';
+            ctx.beginPath(); ctx.roundRect(x, h - barH, barW, barH, [4, 4, 0, 0]); ctx.fill();
+            x += barW + 1;
+        } ctx.shadowBlur = 0;
+    }
+
+    drawFluid(ctx, w, h, data, len) {
+        const cx = w / 2; const cy = h / 2; const radius = Math.min(w, h) * 0.2;
+        let bassAvg = 0; for(let i=0; i<10; i++) bassAvg += data[i]; bassAvg /= 10;
+        const kickScale = 1 + (bassAvg/255)*0.3;
+        ctx.lineWidth = 2; ctx.lineJoin = 'round';
+        for(let j = 0; j < 3; j++) {
+            ctx.beginPath(); const offset = j * 40;
+            for(let i = 0; i <= 180; i++) {
+                const dataIdx = Math.floor(i * (len/8 / 180)); const val = data[dataIdx] / 255;
+                const rad = radius * kickScale + (val * 100) + offset; const theta = (i / 180) * Math.PI * 2;
+                const x = cx + Math.cos(theta) * rad; const y = cy + Math.sin(theta) * rad;
+                if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            }
+            ctx.closePath(); ctx.strokeStyle = `hsla(${200 + j*20}, 80%, 60%, ${1 - j*0.2})`;
+            ctx.shadowBlur = 10; ctx.shadowColor = ctx.strokeStyle; ctx.stroke();
+        } ctx.shadowBlur = 0;
+    }
+}
+
+// Playcode aur online editors ke liye direct execution (No DOMContentLoaded wait)
+window.playerEngine = new UltimateMediaEngine();
+</script>
 </body>
 </html>
